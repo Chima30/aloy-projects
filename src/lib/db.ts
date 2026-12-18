@@ -1,8 +1,19 @@
 import fs from "node:fs";
 import path from "node:path";
-import { DatabaseSync } from "node:sqlite";
 import { PROJECTS as SEED_PROJECTS } from "@/data/projects";
 import { SERVICES as SEED_SERVICES, SITE as SEED_SITE } from "@/data/site";
+
+interface LocalSqliteStatement {
+  all(...params: Array<string | number | null>): unknown[];
+  run(...params: Array<string | number | null>): {
+    changes: number | bigint;
+  };
+}
+
+interface LocalSqliteDb {
+  exec(sql: string): void;
+  prepare(sql: string): LocalSqliteStatement;
+}
 
 export type SqlParam = string | number | null;
 
@@ -27,15 +38,20 @@ export function getDatabaseMode(): "cloudflare-d1" | "local-sqlite" {
   return isCloudflareD1Configured() ? "cloudflare-d1" : "local-sqlite";
 }
 
-let localDbInstance: DatabaseSync | null = null;
+let localDbInstance: LocalSqliteDb | null = null;
 let seeded = false;
 
-function getLocalSqlite(): DatabaseSync {
+function getLocalSqlite(): LocalSqliteDb {
   if (!localDbInstance) {
     if (!fs.existsSync(DATA_DIR)) {
       fs.mkdirSync(DATA_DIR, { recursive: true });
     }
-    localDbInstance = new DatabaseSync(SQLITE_PATH);
+    // Load node:sqlite dynamically only in local Node.js dev so Cloudflare Workers workerd never tries to bundle it
+    const dynamicRequire = Function("return require")() as NodeRequire;
+    const sqliteMod = dynamicRequire("node:sqlite") as {
+      DatabaseSync: new (location: string) => LocalSqliteDb;
+    };
+    localDbInstance = new sqliteMod.DatabaseSync(SQLITE_PATH);
     localDbInstance.exec("PRAGMA journal_mode = WAL;");
     localDbInstance.exec("PRAGMA foreign_keys = ON;");
 

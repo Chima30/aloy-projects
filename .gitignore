@@ -42,3 +42,7 @@ next-env.d.ts
 
 # Local SQLite database & local upload storage (never commit)
 /.data/
+
+# Cloudflare OpenNext / Wrangler build outputs
+/.open-next/
+/.wrangler/
