@@ -1,0 +1,24 @@
+# Cloudflare Workers / Pages configuration for ALOY PROJECTS
+# Account: 142bcd6ec5a52895c3b39e9408dabd57
+# Pages Project: aloy-projects (https://aloy-projects.pages.dev)
+# See docs/CLOUDFLARE_AND_BACKUP.md for full deployment & backup instructions.
+
+name = "aloy-projects"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Cloudflare D1 Database (Provisioned & schema applied)
+[[d1_databases]]
+binding = "DB"
+database_name = "aloy-projects-db"
+database_id = "47cb2992-223e-43ad-a902-fb204ecac79d"
+
+# Cloudflare Workers KV Media Storage (100% free, no credit card required)
+[[kv_namespaces]]
+binding = "MEDIA_KV"
+id = "542e402668f44e7cbaea37917903b66d"
+
+# Optional upgrade later: Cloudflare R2 bucket if you ever enable R2
+# [[r2_buckets]]
+# binding = "MEDIA_BUCKET"
+# bucket_name = "aloy-projects-media"
