@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Instrument_Serif, Manrope } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/data/site";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { MobileWhatsAppButton } from "@/components/MobileWhatsAppButton";
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -117,6 +119,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <MobileWhatsAppButton />
+        <Script
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "38e1d07689e449ab915f1c4e38815b4b"}'
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

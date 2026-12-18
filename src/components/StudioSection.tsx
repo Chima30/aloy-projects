@@ -107,25 +107,25 @@ export function StudioSection({
             </Reveal>
 
             <Reveal delay={0.14} className="mt-8 flex flex-wrap items-center gap-8">
+              <Link
+                href="/studio"
+                className="roll-trigger editorial-link text-[0.72rem] font-medium tracking-[0.2em] uppercase text-[#111111]"
+              >
+                <RollText text="Read Our Story" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+
               <button
                 type="button"
                 onClick={() => setStoryExpanded((prev) => !prev)}
                 aria-expanded={storyExpanded}
-                className="roll-trigger editorial-link text-[0.72rem] font-medium tracking-[0.2em] uppercase text-[#111111]"
+                className="roll-trigger editorial-link text-[0.72rem] font-medium tracking-[0.2em] uppercase text-[#777777] hover:text-[#111111]"
               >
                 <RollText
-                  text={storyExpanded ? "Hide Studio Philosophy" : "Read Our Story"}
+                  text={storyExpanded ? "Hide Principles" : "Studio Principles"}
                 />
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
-
-              <Link
-                href="#services"
-                className="roll-trigger editorial-link text-[0.72rem] font-medium tracking-[0.2em] uppercase text-[#777777] hover:text-[#111111]"
-              >
-                <RollText text="Our Services" />
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
             </Reveal>
 
             <Reveal
