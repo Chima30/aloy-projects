@@ -7,7 +7,8 @@ import { TransformationExperience } from "@/components/TransformationExperience"
 import { ServicesSection } from "@/components/ServicesSection";
 import { ProcessSection } from "@/components/ProcessSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
-import { InstagramSection } from "@/components/InstagramSection";
+// Archived until real Instagram photography is supplied:
+// import { InstagramSection } from "@/components/InstagramSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { ScrollProgressLine } from "@/components/Reveal";
@@ -44,10 +45,7 @@ export default async function HomePage() {
         <ServicesSection services={siteContent.services} />
         <ProcessSection />
         <TestimonialsSection testimonials={siteContent.testimonials} />
-        <InstagramSection
-          instagramUrl={siteContent.contact.instagramUrl}
-          instagramHandle={siteContent.contact.instagramHandle}
-        />
+        {/* InstagramSection archived in src/components/InstagramSection.tsx until real studio photos are ready */}
         <ContactSection content={siteContent.contact} />
       </main>
       <Footer />
