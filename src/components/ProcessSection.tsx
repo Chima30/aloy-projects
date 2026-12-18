@@ -1,7 +1,12 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { PROCESS_STAGES } from "@/data/site";
-import { Reveal } from "@/components/Reveal";
+import { EDITORIAL_EASE, Reveal } from "@/components/Reveal";
 
 export function ProcessSection() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
       className="border-t border-[#E5E5E3] bg-[#F1F1EF] py-20 md:py-32 lg:py-40"
@@ -33,14 +38,30 @@ export function ProcessSection() {
           </Reveal>
         </div>
 
-        {/* 4 Pure White Architectural Cards on Light Grey Ground */}
+        {/* 4 Pure White Architectural Cards with Scroll-Drawn Top Hairlines */}
         <ol className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
           {PROCESS_STAGES.map((stage, idx) => (
             <li key={stage.number} className="flex">
               <Reveal
-                delay={idx * 0.06}
-                className="flex w-full flex-col justify-between border border-[#E5E5E3] bg-white p-8 lg:min-h-[340px]"
+                delay={idx * 0.07}
+                className="relative flex w-full flex-col justify-between border border-[#E5E5E3] bg-white p-8 lg:min-h-[340px]"
               >
+                {/* Staggered 1px top hairline draw */}
+                {!prefersReducedMotion && (
+                  <motion.span
+                    aria-hidden="true"
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{
+                      duration: 0.75,
+                      delay: idx * 0.1,
+                      ease: EDITORIAL_EASE,
+                    }}
+                    className="absolute inset-x-0 top-0 h-[1.5px] origin-left bg-[#111111]"
+                  />
+                )}
+
                 <span className="font-editorial text-4xl font-normal text-[#777777]">
                   {stage.number}
                 </span>

@@ -14,6 +14,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ content }: HeroSectionProps) {
+  const heroRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -28,21 +29,42 @@ export function HeroSection({ content }: HeroSectionProps) {
     content?.heroImageAlt ||
     "Contemporary architectural living space with natural daylight and refined furniture";
 
-  const { scrollYProgress } = useScroll({
+  // Subtle upward editorial headline glide as you begin scrolling
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const headerY = useTransform(heroScroll, [0, 0.55], [0, -28]);
+  const headerOpacity = useTransform(heroScroll, [0, 0.5], [1, 0.35]);
+
+  // Architectural scroll-expanding aperture (widens cleanly toward full-bleed)
+  const { scrollYProgress: stageScroll } = useScroll({
     target: stageRef,
     offset: ["start end", "end start"],
   });
-
-  const photoScale = useTransform(scrollYProgress, [0.1, 0.85], [1.045, 1]);
-  const photoY = useTransform(scrollYProgress, [0.1, 0.85], ["-2%", "4%"]);
+  const apertureClip = useTransform(
+    stageScroll,
+    [0.18, 0.52],
+    ["inset(0% 3.5% 0% 3.5%)", "inset(0% 0% 0% 0%)"]
+  );
+  const photoScale = useTransform(stageScroll, [0.1, 0.85], [1.055, 1]);
+  const photoY = useTransform(stageScroll, [0.1, 0.85], ["-2.5%", "4.5%"]);
 
   return (
     <section
       id="home"
+      ref={heroRef}
       className="relative bg-white pt-28 text-[#111111] md:pt-36 lg:pt-40"
     >
       {/* Pure White Architectural Editorial Header */}
-      <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
+      <motion.div
+        style={
+          prefersReducedMotion
+            ? undefined
+            : { y: headerY, opacity: headerOpacity }
+        }
+        className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16"
+      >
         <div className="grid grid-cols-1 items-end gap-8 pb-10 md:pb-14 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <motion.p
@@ -122,43 +144,44 @@ export function HeroSection({ content }: HeroSectionProps) {
             </div>
           </motion.div>
         </div>
+      </motion.div>
 
-        {/* Clean Architectural Photograph — Zero Heavy Overlays or Gradients */}
-        <div ref={stageRef} className="pb-16 md:pb-24">
+      {/* Scroll-Expanding Architectural Photograph Stage (Widens to Full-Bleed on Scroll) */}
+      <div ref={stageRef} className="w-full pb-16 md:pb-24">
+        <motion.div
+          style={prefersReducedMotion ? undefined : { clipPath: apertureClip }}
+          initial={
+            prefersReducedMotion
+              ? false
+              : { opacity: 0.55, clipPath: "inset(4% 4% 0% 4%)" }
+          }
+          animate={{ opacity: 1, clipPath: "inset(0% 3.5% 0% 3.5%)" }}
+          transition={{ duration: 1.05, delay: 0.16, ease: EDITORIAL_EASE }}
+          className="relative h-[58svh] min-h-[400px] w-full overflow-hidden bg-[#F1F1EF] sm:h-[70svh] lg:h-[80svh]"
+        >
           <motion.div
-            initial={
+            style={
               prefersReducedMotion
-                ? false
-                : { opacity: 0.5, clipPath: "inset(4% 0% 0% 0%)" }
+                ? undefined
+                : { scale: photoScale, y: photoY }
             }
-            animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
-            transition={{ duration: 1.05, delay: 0.16, ease: EDITORIAL_EASE }}
-            className="relative aspect-[16/10] w-full overflow-hidden bg-[#F1F1EF] sm:aspect-[16/9]"
+            className="absolute -inset-y-[5%] inset-x-0 will-change-transform"
           >
-            <motion.div
-              style={
-                prefersReducedMotion
-                  ? undefined
-                  : { scale: photoScale, y: photoY }
+            <Image
+              src={heroImage}
+              alt={heroImageAlt}
+              fill
+              priority
+              sizes="100vw"
+              quality={94}
+              unoptimized={
+                heroImage.startsWith("/api/media/") ||
+                heroImage.startsWith("http")
               }
-              className="absolute -inset-y-[4%] inset-x-0 will-change-transform"
-            >
-              <Image
-                src={heroImage}
-                alt={heroImageAlt}
-                fill
-                priority
-                sizes="(max-width: 1440px) 100vw, 1344px"
-                quality={94}
-                unoptimized={
-                  heroImage.startsWith("/api/media/") ||
-                  heroImage.startsWith("http")
-                }
-                className="object-cover object-center"
-              />
-            </motion.div>
+              className="object-cover object-center"
+            />
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

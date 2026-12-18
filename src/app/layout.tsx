@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/data/site";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -110,6 +111,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="bg-white text-charcoal antialiased selection:bg-obsidian selection:text-white">
+        <SmoothScroll />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

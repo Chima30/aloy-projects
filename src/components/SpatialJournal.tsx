@@ -1,9 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS, type ProjectEntry } from "@/data/projects";
 import type { CmsProject } from "@/lib/cms";
@@ -64,10 +71,30 @@ function EditorialPhotoFrame({
   aspectClass: string;
   sizes: string;
 }) {
+  const frameRef = useRef<HTMLAnchorElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [hovered, setHovered] = useState(false);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 320, damping: 28, mass: 0.4 });
+  const smoothY = useSpring(mouseY, { stiffness: 320, damping: 28, mass: 0.4 });
+
+  function handleMouseMove(e: MouseEvent<HTMLAnchorElement>) {
+    if (prefersReducedMotion || !frameRef.current) return;
+    const rect = frameRef.current.getBoundingClientRect();
+    mouseX.set(e.clientX - rect.left);
+    mouseY.set(e.clientY - rect.top);
+  }
+
   return (
     <Link
+      ref={frameRef}
       href={`/projects/${project.slug}`}
-      className="group/photo relative block overflow-hidden bg-[#F1F1EF]"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onMouseMove={handleMouseMove}
+      className="group/photo relative block overflow-hidden bg-[#F1F1EF] lg:cursor-none"
     >
       <div className={`relative ${aspectClass} w-full overflow-hidden`}>
         <ParallaxImage
@@ -76,6 +103,23 @@ function EditorialPhotoFrame({
           sizes={sizes}
           className="transition-transform duration-700 ease-out group-hover/photo:scale-[1.03]"
         />
+
+        {/* Desktop-only minimal architectural gallery pointer badge */}
+        {!prefersReducedMotion && (
+          <motion.span
+            aria-hidden="true"
+            style={{ x: smoothX, y: smoothY }}
+            animate={{
+              opacity: hovered ? 1 : 0,
+              scale: hovered ? 1 : 0.85,
+            }}
+            transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+            className="pointer-events-none absolute top-0 left-0 z-20 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 bg-[#111111] px-4 py-2 text-[0.65rem] font-medium tracking-[0.2em] uppercase text-white lg:inline-flex"
+          >
+            <span>View</span>
+            <ArrowUpRight className="h-3 w-3" />
+          </motion.span>
+        )}
       </div>
     </Link>
   );
