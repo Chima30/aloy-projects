@@ -19,7 +19,7 @@ CLOUDFLARE_ACCOUNT_ID = "142bcd6ec5a52895c3b39e9408dabd57"
 CLOUDFLARE_D1_DATABASE_ID = "47cb2992-223e-43ad-a902-fb204ecac79d"
 CLOUDFLARE_KV_NAMESPACE_ID = "542e402668f44e7cbaea37917903b66d"
 CONTACT_TO_EMAIL = "aloyprojectsltd@gmail.com"
-BREVO_SENDER_EMAIL = "aloyprojectsltd@gmail.com"
+BREVO_SENDER_EMAIL = "johnchimz15@gmail.com"
 
 # Cloudflare D1 Database (Provisioned & schema applied)
 [[d1_databases]]
