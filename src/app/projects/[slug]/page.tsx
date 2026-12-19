@@ -100,14 +100,14 @@ export default async function ProjectCaseStudyPage({
             className="editorial-link text-xs font-medium tracking-[0.18em] uppercase text-[#525252] hover:text-[#111111]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Back to The Spatial Journal</span>
+            <span>Back to Projects</span>
           </Link>
 
           <div className="mt-7 grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
             <Reveal className="lg:col-span-9">
               <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs tracking-[0.18em] uppercase text-[#525252]">
                 <span className="font-medium text-[#111111]">
-                  Study {project.number}
+                  Project {project.number}
                 </span>
                 <span>/</span>
                 <span>{project.category}</span>
@@ -316,7 +316,7 @@ export default async function ProjectCaseStudyPage({
               >
                 <span className="eyebrow inline-flex items-center gap-2 text-stone">
                   <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
-                  Previous Study
+                  Previous Project
                 </span>
                 <div className="mt-5">
                   <p className="text-xs tracking-[0.2em] uppercase text-bronze">
@@ -333,7 +333,7 @@ export default async function ProjectCaseStudyPage({
                 className="group flex flex-col justify-between px-6 py-12 text-left transition-colors hover:bg-cream/60 md:px-12 md:py-16 md:text-right lg:px-16"
               >
                 <span className="eyebrow inline-flex items-center gap-2 text-stone md:justify-end">
-                  Next Study
+                  Next Project
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </span>
                 <div className="mt-5">

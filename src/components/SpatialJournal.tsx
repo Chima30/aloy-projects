@@ -425,7 +425,7 @@ export function SpatialJournal({
                 className="inline-block h-1.5 w-1.5 bg-[#111111]"
                 aria-hidden="true"
               />
-              <span>The Spatial Journal — Selected Projects</span>
+              <span>Selected Projects</span>
             </p>
             <h2
               id="spatial-journal-heading"

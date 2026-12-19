@@ -8,7 +8,7 @@ import { getSiteContent, listProjects } from "@/lib/cms";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "The Spatial Journal — Projects",
+  title: "Projects",
   description:
     "Explore ALOY PROJECTS' curated interior architecture and spatial studies across residential, contemporary living, architectural, and hospitality spaces.",
 };
