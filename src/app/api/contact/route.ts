@@ -7,6 +7,7 @@ import {
   logAuditEvent,
   parseJsonBody,
 } from "@/lib/security";
+import { isEmailProviderConfigured, sendStudioEmail } from "@/lib/email";
 
 interface InquiryPayload {
   fullName?: string;
@@ -123,39 +124,27 @@ export async function POST(request: Request) {
     );
   }
 
-  const resendApiKey = process.env.RESEND_API_KEY;
   const contactToEmail = process.env.CONTACT_TO_EMAIL;
-  const contactFromEmail =
-    process.env.CONTACT_FROM_EMAIL || "ALOY PROJECTS <onboarding@resend.dev>";
   const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
 
-  if (resendApiKey && contactToEmail) {
-    const emailResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendApiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: contactFromEmail,
-        to: [contactToEmail],
-        reply_to: email,
-        subject: `New Project Inquiry — ${projectType || "Interior Design"} (${fullName})`,
-        text: [
-          `New Website Project Inquiry — ALOY PROJECTS`,
-          ``,
-          `Full Name: ${fullName}`,
-          `Email: ${email}`,
-          `Phone: ${phone || "Not provided"}`,
-          `Project Type: ${projectType || "Not specified"}`,
-          `Project Location: ${projectLocation}`,
-          `Estimated Timeline: ${timeline || "Not specified"}`,
-          ``,
-          `Project Description:`,
-          description,
-        ].join("\n"),
-      }),
-      signal: AbortSignal.timeout(8000),
+  if (isEmailProviderConfigured() && contactToEmail) {
+    const emailResponse = await sendStudioEmail({
+      to: contactToEmail,
+      replyTo: email,
+      subject: `New Project Inquiry — ${projectType || "Interior Design"} (${fullName})`,
+      text: [
+        `New Website Project Inquiry — ALOY PROJECTS`,
+        ``,
+        `Full Name: ${fullName}`,
+        `Email: ${email}`,
+        `Phone: ${phone || "Not provided"}`,
+        `Project Type: ${projectType || "Not specified"}`,
+        `Project Location: ${projectLocation}`,
+        `Estimated Timeline: ${timeline || "Not specified"}`,
+        ``,
+        `Project Description:`,
+        description,
+      ].join("\n"),
     });
 
     if (!emailResponse.ok) {
@@ -163,7 +152,7 @@ export async function POST(request: Request) {
         "contact_delivery_error",
         email,
         request,
-        `Resend returned HTTP ${emailResponse.status}`
+        `${emailResponse.provider} returned HTTP ${emailResponse.status}`
       );
       return NextResponse.json(
         {

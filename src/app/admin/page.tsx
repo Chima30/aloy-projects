@@ -46,7 +46,9 @@ export default async function AdminDashboardPage() {
         databaseMode: getDatabaseMode(),
         storageMode: getStorageMode(),
         allowedEmailCount: getAllowedAdminEmails().length,
-        emailDeliveryConfigured: Boolean(process.env.RESEND_API_KEY),
+        emailDeliveryConfigured: Boolean(
+          process.env.BREVO_API_KEY || process.env.RESEND_API_KEY
+        ),
       }}
     />
   );

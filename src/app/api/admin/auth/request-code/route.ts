@@ -7,6 +7,7 @@ import {
   verifyCsrfOrigin,
 } from "@/lib/auth";
 import { getClientIp, logAuditEvent, parseJsonBody } from "@/lib/security";
+import { isEmailProviderConfigured, sendStudioEmail } from "@/lib/email";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const GENERIC_SENT_MESSAGE =
@@ -74,33 +75,18 @@ export async function POST(request: Request) {
   const { code } = await createVerificationCode(email);
   await logAuditEvent("auth_code_requested", email, request, "OTP generated");
 
-  const resendApiKey = process.env.RESEND_API_KEY;
-  const fromEmail =
-    process.env.AUTH_FROM_EMAIL ||
-    process.env.CONTACT_FROM_EMAIL ||
-    "ALOY PROJECTS Studio <onboarding@resend.dev>";
-
-  if (resendApiKey) {
-    const emailRes = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendApiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [email],
-        subject: "ALOY PROJECTS — Your One-Time Studio Sign-In Code",
-        text: [
-          "ALOY PROJECTS — Studio Administration",
-          "",
-          `Your one-time verification code is: ${code}`,
-          "",
-          "This code expires in 10 minutes and can only be used once.",
-          "If you did not request this sign-in, you can safely ignore this email.",
-        ].join("\n"),
-      }),
-      signal: AbortSignal.timeout(8000),
+  if (isEmailProviderConfigured()) {
+    const emailRes = await sendStudioEmail({
+      to: email,
+      subject: "ALOY PROJECTS — Your One-Time Studio Sign-In Code",
+      text: [
+        "ALOY PROJECTS — Studio Administration",
+        "",
+        `Your one-time verification code is: ${code}`,
+        "",
+        "This code expires in 10 minutes and can only be used once.",
+        "If you did not request this sign-in, you can safely ignore this email.",
+      ].join("\n"),
     });
 
     if (!emailRes.ok) {
@@ -108,12 +94,13 @@ export async function POST(request: Request) {
         "auth_email_error",
         email,
         request,
-        `Resend returned HTTP ${emailRes.status}`
+        `${emailRes.provider} returned HTTP ${emailRes.status}`
       );
       return NextResponse.json(
         {
           ok: false,
-          message: "Unable to deliver verification email right now. Please try again shortly.",
+          message:
+            "Unable to deliver verification email right now. Please try again shortly.",
         },
         { status: 502 }
       );
