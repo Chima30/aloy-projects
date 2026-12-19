@@ -5,7 +5,8 @@
   --cream: #FAFAFA;
   --surface-muted: #F1F1EF;
   --charcoal: #202020;
-  --stone: #777777;
+  --stone: #525252;
+  --body-ink: #3F3F3F;
   --bronze: #111111;
   --obsidian: #111111;
   --hairline: #E5E5E3;
@@ -42,6 +43,10 @@ body {
   background-color: var(--ivory);
   color: var(--charcoal);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  word-spacing: 0.1em;
+  letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -55,13 +60,15 @@ body {
 /* Sharp editorial typography utilities */
 .font-editorial {
   font-family: var(--font-serif);
+  word-spacing: normal;
 }
 
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.4;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
+  word-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 500;
 }

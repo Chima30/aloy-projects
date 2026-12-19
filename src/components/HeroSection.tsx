@@ -54,7 +54,7 @@ export function HeroSection({ content }: HeroSectionProps) {
     <section
       id="home"
       ref={heroRef}
-      className="relative bg-white pt-28 text-[#111111] md:pt-36 lg:pt-40"
+      className="relative scroll-mt-20 bg-white pt-24 text-[#111111] md:pt-28 lg:pt-32"
     >
       {/* Pure White Architectural Editorial Header */}
       <motion.div
@@ -65,13 +65,13 @@ export function HeroSection({ content }: HeroSectionProps) {
         }
         className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16"
       >
-        <div className="grid grid-cols-1 items-end gap-8 pb-10 md:pb-14 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-end gap-8 pb-8 md:pb-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <motion.p
               initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.08, ease: EDITORIAL_EASE }}
-              className="eyebrow mb-5 flex items-center gap-2.5 text-[#777777]"
+              className="eyebrow mb-4 flex items-center gap-2.5 text-[#525252]"
             >
               <span
                 className="inline-block h-1.5 w-1.5 bg-[#111111]"
@@ -122,7 +122,7 @@ export function HeroSection({ content }: HeroSectionProps) {
             transition={{ duration: 0.8, delay: 0.32, ease: EDITORIAL_EASE }}
             className="flex flex-col gap-7 lg:col-span-4 lg:pb-3"
           >
-            <p className="max-w-md text-[0.9375rem] leading-[1.8] font-normal text-[#777777]">
+            <p className="max-w-md text-base leading-[1.68] font-normal text-[#3F3F3F]">
               {supportingText}
             </p>
 
@@ -147,7 +147,7 @@ export function HeroSection({ content }: HeroSectionProps) {
       </motion.div>
 
       {/* Scroll-Expanding Architectural Photograph Stage (Widens to Full-Bleed on Scroll) */}
-      <div ref={stageRef} className="w-full pb-16 md:pb-24">
+      <div ref={stageRef} className="w-full pb-10 md:pb-14">
         <motion.div
           style={prefersReducedMotion ? undefined : { clipPath: apertureClip }}
           initial={

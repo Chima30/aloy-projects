@@ -1,5 +1,4 @@
 import { Navbar } from "@/components/Navbar";
-import { OpeningCurtain } from "@/components/OpeningCurtain";
 import { HeroSection } from "@/components/HeroSection";
 import { SpatialJournal } from "@/components/SpatialJournal";
 import { StudioSection } from "@/components/StudioSection";
@@ -43,7 +42,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <OpeningCurtain />
       <ScrollProgressLine />
       <Navbar variant="solid" />
       <main>

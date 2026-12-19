@@ -16,7 +16,7 @@ const instrumentSerif = Instrument_Serif({
 
 const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600"],
   variable: "--font-manrope",
   display: "swap",
 });

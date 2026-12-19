@@ -162,7 +162,7 @@ export function ContactSection({
     <section
       id="contact"
       data-nav-theme="dark"
-      className="bg-obsidian py-24 text-ivory md:py-36 lg:py-44"
+      className="scroll-mt-20 bg-obsidian py-14 text-ivory md:py-20 lg:py-24"
       aria-labelledby="contact-heading"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
@@ -179,7 +179,7 @@ export function ContactSection({
                 <br />
                 <span className="italic">{headlineLine2}</span>
               </h2>
-              <p className="mt-7 max-w-md text-[0.9375rem] leading-[1.85] font-light text-ivory/75">
+              <p className="mt-5 max-w-md text-base leading-[1.68] font-normal text-white/85">
                 {supportingText}
               </p>
 
@@ -198,16 +198,16 @@ export function ContactSection({
 
             <Reveal
               delay={0.12}
-              className="mt-14 space-y-6 border-t border-white/12 pt-10 text-sm lg:mt-20"
+              className="mt-10 space-y-5 border-t border-white/15 pt-8 text-sm lg:mt-14"
             >
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
-                  <p className="eyebrow mb-2 text-stone">WhatsApp</p>
+                  <p className="eyebrow mb-2 text-white/60">WhatsApp</p>
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-link text-ivory/90 hover:text-bronze"
+                    className="editorial-link text-white hover:text-white/75"
                   >
                     <span>+{whatsappNumber}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -215,40 +215,38 @@ export function ContactSection({
                 </div>
 
                 <div>
-                  <p className="eyebrow mb-2 text-stone">Instagram</p>
+                  <p className="eyebrow mb-2 text-white/60">Instagram</p>
                   <a
                     href={instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-link text-ivory/90 hover:text-bronze"
+                    className="editorial-link text-white hover:text-white/75"
                   >
                     <span>{instagramHandle}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
 
-                <div>
-                  <p className="eyebrow mb-2 text-stone">Studio Email</p>
-                  {studioEmail ? (
+                {studioEmail && (
+                  <div>
+                    <p className="eyebrow mb-2 text-white/60">Studio Email</p>
                     <a
                       href={`mailto:${studioEmail}`}
-                      className="editorial-link text-xs text-ivory/90 hover:text-bronze"
+                      className="editorial-link text-sm text-white hover:text-white/75"
                     >
                       {studioEmail}
                     </a>
-                  ) : (
-                    <p className="text-xs leading-relaxed text-ivory/50">
-                      {SITE.emailPlaceholder}
-                    </p>
-                  )}
-                </div>
+                  </div>
+                )}
 
-                <div>
-                  <p className="eyebrow mb-2 text-stone">Studio Location</p>
-                  <p className="text-xs leading-relaxed text-ivory/70">
-                    {studioLocation || SITE.locationPlaceholder}
-                  </p>
-                </div>
+                {studioLocation && (
+                  <div>
+                    <p className="eyebrow mb-2 text-white/60">Studio Location</p>
+                    <p className="text-sm leading-relaxed text-white/85">
+                      {studioLocation}
+                    </p>
+                  </div>
+                )}
               </div>
             </Reveal>
           </div>

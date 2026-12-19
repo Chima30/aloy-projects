@@ -26,7 +26,7 @@ type DisplayProject = ProjectEntry | CmsProject;
 
 function ProjectMeta({ project }: { project: DisplayProject }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] tracking-[0.18em] uppercase text-[#777777]">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tracking-[0.16em] uppercase text-[#525252]">
       <span className="font-medium text-[#111111]">{project.number}</span>
       <span aria-hidden="true" className="text-[#E5E5E3]">
         /
@@ -178,7 +178,7 @@ function PanoramaEntry({ project }: { project: DisplayProject }) {
           </h3>
         </div>
         <div className="flex flex-col justify-between lg:col-span-5 lg:col-start-8">
-          <p className="text-[0.9375rem] leading-[1.8] text-[#777777]">
+          <p className="text-base leading-[1.68] text-[#3F3F3F]">
             {project.excerpt}
           </p>
           <div>
@@ -230,18 +230,18 @@ function SplitEntry({ project }: { project: DisplayProject }) {
             </Link>
           </h3>
           {project.subtitle && (
-            <p className="font-editorial mt-2 text-xl italic text-[#777777]">
+            <p className="font-editorial mt-2 text-xl italic text-[#525252]">
               {project.subtitle}
             </p>
           )}
-          <p className="mt-5 max-w-md text-[0.9375rem] leading-[1.8] text-[#777777]">
+          <p className="mt-4 max-w-md text-base leading-[1.68] text-[#3F3F3F]">
             {project.excerpt}
           </p>
 
           {project.materialNotes.length > 0 && (
-            <div className="mt-7 border-t border-[#E5E5E3] pt-5">
-              <p className="eyebrow mb-2 text-[#777777]">Materials</p>
-              <p className="text-xs leading-relaxed text-[#202020]">
+            <div className="mt-6 border-t border-[#E5E5E3] pt-4">
+              <p className="eyebrow mb-2 text-[#525252]">Materials</p>
+              <p className="text-sm leading-relaxed text-[#202020]">
                 {project.materialNotes.slice(0, 3).join(" · ")}
               </p>
             </div>
@@ -270,7 +270,7 @@ function OffsetEntry({ project }: { project: DisplayProject }) {
             {project.title}
           </Link>
         </h3>
-        <p className="mt-4 text-[0.9375rem] leading-[1.8] text-[#777777]">
+        <p className="mt-4 text-base leading-[1.68] text-[#3F3F3F]">
           {project.excerpt}
         </p>
         <ViewProjectLink slug={project.slug} />
@@ -365,7 +365,7 @@ function DiptychEntry({ project }: { project: DisplayProject }) {
               {project.title}
             </Link>
           </h3>
-          <p className="mt-4 text-[0.9375rem] leading-[1.8] text-[#777777]">
+          <p className="mt-4 text-base leading-[1.68] text-[#3F3F3F]">
             {project.excerpt}
           </p>
           <ViewProjectLink slug={project.slug} />
@@ -413,14 +413,14 @@ export function SpatialJournal({
   return (
     <section
       id="projects"
-      className="bg-white py-20 md:py-32 lg:py-40"
+      className="scroll-mt-20 bg-white py-12 md:py-16 lg:py-20"
       aria-labelledby="spatial-journal-heading"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
         {/* Sharp Editorial Header */}
-        <div className="grid grid-cols-1 items-end gap-8 border-b border-[#E5E5E3] pb-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-end gap-6 border-b border-[#E5E5E3] pb-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <p className="eyebrow mb-4 flex items-center gap-2.5 text-[#777777]">
+            <p className="eyebrow mb-3 flex items-center gap-2.5 text-[#525252]">
               <span
                 className="inline-block h-1.5 w-1.5 bg-[#111111]"
                 aria-hidden="true"
@@ -438,16 +438,16 @@ export function SpatialJournal({
 
           <Reveal
             delay={0.08}
-            className="flex flex-col items-start gap-5 lg:col-span-5 lg:items-end lg:text-right"
+            className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end lg:text-right"
           >
-            <p className="max-w-md text-[0.9375rem] leading-[1.8] text-[#777777]">
+            <p className="max-w-md text-base leading-[1.68] text-[#3F3F3F]">
               Each project is composed as an individual architectural study —
               balancing structure, material honesty, and daily calm.
             </p>
             {showViewAllLink && (
               <Link
                 href="/projects"
-                className="roll-trigger editorial-link text-[0.72rem] font-medium tracking-[0.2em] uppercase text-[#111111]"
+                className="roll-trigger editorial-link text-xs font-medium tracking-[0.18em] uppercase text-[#111111]"
               >
                 <RollText text="View All Projects" />
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -456,16 +456,16 @@ export function SpatialJournal({
           </Reveal>
         </div>
 
-        {/* Category Filter + Truthful Demonstration Note */}
-        <div className="mt-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        {/* Category Filter */}
+        <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
             <button
               type="button"
               onClick={() => setSelectedCategory("All")}
-              className={`pb-1 text-[0.7rem] font-medium tracking-[0.18em] uppercase transition-colors ${
+              className={`pb-1 text-xs font-medium tracking-[0.16em] uppercase transition-colors ${
                 selectedCategory === "All"
                   ? "border-b border-[#111111] text-[#111111]"
-                  : "text-[#777777] hover:text-[#111111]"
+                  : "text-[#525252] hover:text-[#111111]"
               }`}
             >
               All ({allProjects.length})
@@ -475,10 +475,10 @@ export function SpatialJournal({
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`pb-1 text-[0.7rem] font-medium tracking-[0.18em] uppercase transition-colors ${
+                className={`pb-1 text-xs font-medium tracking-[0.16em] uppercase transition-colors ${
                   selectedCategory === category
                     ? "border-b border-[#111111] text-[#111111]"
-                    : "text-[#777777] hover:text-[#111111]"
+                    : "text-[#525252] hover:text-[#111111]"
                 }`}
               >
                 {category}
@@ -487,7 +487,7 @@ export function SpatialJournal({
           </div>
 
           {hasPlaceholders && (
-            <p className="text-[0.6875rem] text-[#777777]">
+            <p className="text-xs text-[#525252]">
               Demonstration studies shown until real studio photography is
               published.
             </p>
@@ -495,7 +495,7 @@ export function SpatialJournal({
         </div>
 
         {/* Asymmetric Architectural Exhibition */}
-        <div className="mt-16 space-y-24 md:mt-20 md:space-y-32 lg:space-y-40">
+        <div className="mt-10 space-y-14 md:mt-12 md:space-y-18 lg:space-y-22">
           {visibleProjects.map((project) => (
             <JournalEntry key={project.slug} project={project} />
           ))}

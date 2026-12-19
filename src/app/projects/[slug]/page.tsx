@@ -94,19 +94,19 @@ export default async function ProjectCaseStudyPage({
         )}
 
         {/* Case Study Header */}
-        <section className="mx-auto max-w-[1440px] px-6 pt-14 pb-12 md:px-12 md:pt-24 md:pb-16 lg:px-16">
+        <section className="mx-auto max-w-[1440px] px-6 pt-8 pb-8 md:px-12 md:pt-12 md:pb-10 lg:px-16">
           <Link
             href="/#projects"
-            className="editorial-link text-[0.7rem] font-medium tracking-[0.22em] uppercase text-stone hover:text-charcoal"
+            className="editorial-link text-xs font-medium tracking-[0.18em] uppercase text-[#525252] hover:text-[#111111]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to The Spatial Journal</span>
           </Link>
 
-          <div className="mt-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            <Reveal className="lg:col-span-8">
-              <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.6875rem] tracking-[0.22em] uppercase text-stone">
-                <span className="font-medium text-bronze">
+          <div className="mt-7 grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+            <Reveal className="lg:col-span-9">
+              <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs tracking-[0.18em] uppercase text-[#525252]">
+                <span className="font-medium text-[#111111]">
                   Study {project.number}
                 </span>
                 <span>/</span>
@@ -125,36 +125,15 @@ export default async function ProjectCaseStudyPage({
                 )}
               </div>
 
-              <h1 className="font-editorial text-5xl leading-[1.02] font-light tracking-[-0.02em] text-charcoal sm:text-6xl lg:text-7xl">
+              <h1 className="font-editorial text-5xl leading-[1.02] font-normal tracking-[-0.02em] text-[#111111] sm:text-6xl lg:text-7xl">
                 {project.title}
               </h1>
               {project.subtitle && (
-                <p className="font-editorial mt-3 text-2xl font-light italic text-bronze sm:text-3xl">
+                <p className="font-editorial mt-2.5 text-2xl font-normal italic text-[#525252] sm:text-3xl">
                   {project.subtitle}
                 </p>
               )}
             </Reveal>
-
-            <div className="lg:col-span-4">
-              {project.isPlaceholder && (
-                <div className="border-l-2 border-bronze bg-cream/70 py-3.5 pr-4 pl-4 text-xs leading-relaxed text-charcoal/80">
-                  <p className="eyebrow mb-1.5 text-charcoal">
-                    Demonstration Study
-                  </p>
-                  <p>
-                    This entry demonstrates ALOY PROJECTS&apos; case-study
-                    format. Publish or replace projects directly from the{" "}
-                    <Link
-                      href="/admin"
-                      className="font-medium underline hover:text-bronze"
-                    >
-                      Owner Dashboard
-                    </Link>
-                    .
-                  </p>
-                </div>
-              )}
-            </div>
           </div>
         </section>
 
@@ -178,42 +157,42 @@ export default async function ProjectCaseStudyPage({
         </section>
 
         {/* Project Introduction, Concept, Architectural Details & Materials */}
-        <section className="mx-auto max-w-[1440px] px-6 py-20 md:px-12 md:py-28 lg:px-16">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="space-y-10 lg:col-span-7">
+        <section className="mx-auto max-w-[1440px] px-6 py-12 md:px-12 md:py-16 lg:px-16">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+            <Reveal className="space-y-8 lg:col-span-7">
               {project.overview && (
                 <div>
-                  <p className="eyebrow mb-4 text-bronze">Overview</p>
-                  <p className="font-editorial text-2xl leading-[1.45] font-light text-charcoal md:text-3xl">
+                  <p className="eyebrow mb-3 text-[#525252]">Overview</p>
+                  <p className="font-editorial text-2xl leading-[1.45] font-normal text-[#111111] md:text-3xl">
                     {project.overview}
                   </p>
                 </div>
               )}
 
               {project.designConcept && (
-                <div className="border-t border-hairline pt-10">
-                  <p className="eyebrow mb-4 text-bronze">Design Concept</p>
-                  <p className="text-[0.9375rem] leading-[1.9] font-light text-stone">
+                <div className="border-t border-[#E5E5E3] pt-8">
+                  <p className="eyebrow mb-3 text-[#525252]">Design Concept</p>
+                  <p className="text-base leading-[1.68] font-normal text-[#3F3F3F]">
                     {project.designConcept}
                   </p>
                 </div>
               )}
 
               {project.architecturalDetails.length > 0 && (
-                <div className="border-t border-hairline pt-10">
-                  <p className="eyebrow mb-6 text-bronze">
+                <div className="border-t border-[#E5E5E3] pt-8">
+                  <p className="eyebrow mb-5 text-[#525252]">
                     Architectural Details
                   </p>
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
                     {project.architecturalDetails.map((item) => (
                       <div
                         key={item.label}
-                        className="border-l border-hairline pl-4"
+                        className="border-l border-[#E5E5E3] pl-4"
                       >
-                        <h3 className="text-xs font-medium tracking-[0.16em] uppercase text-charcoal">
+                        <h3 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#111111]">
                           {item.label}
                         </h3>
-                        <p className="mt-2.5 text-xs leading-[1.8] font-light text-stone">
+                        <p className="mt-2.5 text-base leading-[1.65] font-normal text-[#3F3F3F]">
                           {item.detail}
                         </p>
                       </div>
@@ -225,15 +204,15 @@ export default async function ProjectCaseStudyPage({
 
             <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9">
               {project.materialNotes.length > 0 && (
-                <div className="border-t border-hairline pt-8">
-                  <p className="eyebrow mb-5 text-bronze">
+                <div className="border-t border-[#E5E5E3] pt-6">
+                  <p className="eyebrow mb-4 text-[#525252]">
                     Material &amp; Texture Details
                   </p>
-                  <ul className="divide-y divide-hairline border-b border-hairline">
+                  <ul className="divide-y divide-[#E5E5E3] border-b border-[#E5E5E3]">
                     {project.materialNotes.map((material) => (
                       <li
                         key={material}
-                        className="py-3.5 text-sm font-light text-charcoal/85"
+                        className="py-3 text-base font-normal text-[#202020]"
                       >
                         {material}
                       </li>
@@ -242,21 +221,21 @@ export default async function ProjectCaseStudyPage({
                 </div>
               )}
 
-              <div className="mt-10 space-y-3 border-t border-hairline pt-8 text-xs">
+              <div className="mt-8 space-y-3 border-t border-[#E5E5E3] pt-6 text-sm">
                 <div className="flex justify-between">
-                  <span className="eyebrow text-stone">Category</span>
-                  <span className="text-charcoal">{project.category}</span>
+                  <span className="eyebrow text-[#525252]">Category</span>
+                  <span className="text-[#111111]">{project.category}</span>
                 </div>
                 {project.location && (
                   <div className="flex justify-between">
-                    <span className="eyebrow text-stone">Location</span>
-                    <span className="text-charcoal">{project.location}</span>
+                    <span className="eyebrow text-[#525252]">Location</span>
+                    <span className="text-[#111111]">{project.location}</span>
                   </div>
                 )}
                 {project.year && (
                   <div className="flex justify-between">
-                    <span className="eyebrow text-stone">Year</span>
-                    <span className="text-charcoal">{project.year}</span>
+                    <span className="eyebrow text-[#525252]">Year</span>
+                    <span className="text-[#111111]">{project.year}</span>
                   </div>
                 )}
               </div>
@@ -268,13 +247,13 @@ export default async function ProjectCaseStudyPage({
         {project.gallery.length > 0 && (
           <section
             aria-label="Project gallery"
-            className="bg-cream py-20 md:py-28"
+            className="bg-[#FAFAFA] py-12 md:py-16"
           >
             <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
-              <Reveal className="mb-12 flex items-end justify-between border-b border-hairline pb-6">
+              <Reveal className="mb-8 flex items-end justify-between border-b border-[#E5E5E3] pb-5">
                 <div>
-                  <p className="eyebrow mb-2 text-bronze">Visual Sequence</p>
-                  <h2 className="font-editorial text-3xl font-light text-charcoal md:text-4xl">
+                  <p className="eyebrow mb-2 text-[#525252]">Visual Sequence</p>
+                  <h2 className="font-editorial text-3xl font-normal text-[#111111] md:text-4xl">
                     Spatial &amp; Material Gallery
                   </h2>
                 </div>
@@ -373,7 +352,7 @@ export default async function ProjectCaseStudyPage({
         {/* Case Study Closing CTA */}
         <section
           data-nav-theme="dark"
-          className="bg-obsidian py-20 text-ivory md:py-28"
+          className="bg-obsidian py-14 text-ivory md:py-20"
         >
           <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 px-6 md:flex-row md:items-end md:px-12 lg:px-16">
             <div>

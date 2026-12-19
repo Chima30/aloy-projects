@@ -150,7 +150,7 @@ export function TransformationExperience() {
                     <h3 className="font-editorial text-4xl leading-[1.08] font-light text-ivory">
                       {currentChapter.headline}
                     </h3>
-                    <p className="mt-6 text-[0.9375rem] leading-[1.85] font-light text-ivory/75">
+                    <p className="mt-5 text-base leading-[1.68] font-normal text-white/85">
                       {currentChapter.description}
                     </p>
                   </motion.div>
@@ -207,7 +207,7 @@ export function TransformationExperience() {
               <h3 className="font-editorial text-3xl leading-[1.12] font-light text-ivory">
                 {chapter.headline}
               </h3>
-              <p className="text-[0.9375rem] leading-[1.8] font-light text-ivory/75">
+              <p className="text-base leading-[1.68] font-normal text-white/85">
                 {chapter.description}
               </p>
             </Reveal>

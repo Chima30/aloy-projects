@@ -9,13 +9,13 @@ export function ProcessSection() {
 
   return (
     <section
-      className="border-t border-[#E5E5E3] bg-[#F1F1EF] py-20 md:py-32 lg:py-40"
+      className="border-t border-[#E5E5E3] bg-[#F1F1EF] py-12 md:py-16 lg:py-20"
       aria-labelledby="process-heading"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
-        <div className="grid grid-cols-1 items-end gap-6 pb-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-end gap-6 pb-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <p className="eyebrow mb-4 flex items-center gap-2.5 text-[#777777]">
+            <p className="eyebrow mb-3 flex items-center gap-2.5 text-[#525252]">
               <span
                 className="inline-block h-1.5 w-1.5 bg-[#111111]"
                 aria-hidden="true"
@@ -31,7 +31,7 @@ export function ProcessSection() {
             </h2>
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-5">
-            <p className="max-w-md text-[0.9375rem] leading-[1.8] text-[#777777] lg:ml-auto">
+            <p className="max-w-md text-base leading-[1.68] text-[#3F3F3F] lg:ml-auto">
               Every commission moves through four structured stages so decisions
               remain clear, deliberate, and well-coordinated.
             </p>
@@ -44,7 +44,7 @@ export function ProcessSection() {
             <li key={stage.number} className="flex">
               <Reveal
                 delay={idx * 0.07}
-                className="relative flex w-full flex-col justify-between border border-[#E5E5E3] bg-white p-8 lg:min-h-[340px]"
+                className="relative flex w-full flex-col justify-between border border-[#E5E5E3] bg-white p-7 lg:min-h-[250px]"
               >
                 {/* Staggered 1px top hairline draw */}
                 {!prefersReducedMotion && (
@@ -62,15 +62,15 @@ export function ProcessSection() {
                   />
                 )}
 
-                <span className="font-editorial text-4xl font-normal text-[#777777]">
+                <span className="font-editorial text-4xl font-normal text-[#525252]">
                   {stage.number}
                 </span>
 
-                <div className="mt-14 lg:mt-20">
+                <div className="mt-8 lg:mt-10">
                   <h3 className="text-sm font-semibold tracking-[0.16em] uppercase text-[#111111]">
                     {stage.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-[1.8] text-[#777777]">
+                  <p className="mt-2.5 text-base leading-[1.65] text-[#3F3F3F]">
                     {stage.description}
                   </p>
                 </div>

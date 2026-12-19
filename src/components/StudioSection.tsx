@@ -50,7 +50,7 @@ export function StudioSection({
   return (
     <section
       id="studio"
-      className="border-t border-[#E5E5E3] bg-[#FAFAFA] py-20 md:py-32 lg:py-40"
+      className="scroll-mt-20 border-t border-[#E5E5E3] bg-[#FAFAFA] py-12 md:py-16 lg:py-20"
       aria-labelledby="studio-heading"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
@@ -72,7 +72,7 @@ export function StudioSection({
                 />
               </div>
             </ImageReveal>
-            <div className="mt-3.5 flex items-center justify-between text-[0.6875rem] tracking-[0.18em] uppercase text-[#777777]">
+            <div className="mt-3.5 flex items-center justify-between text-xs tracking-[0.16em] uppercase text-[#525252]">
               <span>Architectural Threshold</span>
               <span>ALOY PROJECTS</span>
             </div>
@@ -81,7 +81,7 @@ export function StudioSection({
           {/* Editorial Studio Narrative */}
           <div className="lg:col-span-6 lg:pl-8 lg:pt-4">
             <Reveal>
-              <p className="eyebrow mb-4 flex items-center gap-2.5 text-[#777777]">
+              <p className="eyebrow mb-3 flex items-center gap-2.5 text-[#525252]">
                 <span
                   className="inline-block h-1.5 w-1.5 bg-[#111111]"
                   aria-hidden="true"
@@ -100,10 +100,10 @@ export function StudioSection({
 
             <Reveal
               delay={0.08}
-              className="mt-8 space-y-5 text-[0.9375rem] leading-[1.85] text-[#202020]"
+              className="mt-6 space-y-4 text-base leading-[1.68] text-[#202020]"
             >
               <p>{introParagraph1}</p>
-              <p className="text-[#777777]">{introParagraph2}</p>
+              <p className="text-[#3F3F3F]">{introParagraph2}</p>
             </Reveal>
 
             <Reveal delay={0.14} className="mt-8 flex flex-wrap items-center gap-8">
@@ -130,9 +130,9 @@ export function StudioSection({
 
             <Reveal
               delay={0.16}
-              className="mt-12 border-l border-[#111111] pl-6 md:pl-8"
+              className="mt-10 border-l border-[#111111] pl-6 md:pl-8"
             >
-              <p className="eyebrow mb-3 text-[#777777]">Philosophy</p>
+              <p className="eyebrow mb-3 text-[#525252]">Philosophy</p>
               <blockquote className="font-editorial text-2xl leading-[1.35] font-normal italic text-[#111111] md:text-[1.85rem]">
                 &ldquo;{philosophyQuote}&rdquo;
               </blockquote>
@@ -150,7 +150,7 @@ export function StudioSection({
                         <h3 className="font-editorial text-2xl font-normal text-[#111111]">
                           {pillar.title}
                         </h3>
-                        <p className="mt-2.5 text-sm leading-[1.8] text-[#777777]">
+                        <p className="mt-2.5 text-base leading-[1.68] text-[#3F3F3F]">
                           {pillar.body}
                         </p>
                       </div>

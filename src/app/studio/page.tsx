@@ -48,7 +48,7 @@ export default async function StudioPage() {
 
       <main className="bg-white pt-20 text-[#111111]">
         {/* Editorial Studio Header */}
-        <section className="mx-auto max-w-[1440px] px-6 pt-14 pb-16 md:px-12 md:pt-24 md:pb-24 lg:px-16">
+        <section className="mx-auto max-w-[1440px] px-6 pt-8 pb-10 md:px-12 md:pt-14 md:pb-14 lg:px-16">
           <Link
             href="/"
             className="editorial-link text-[0.7rem] font-medium tracking-[0.2em] uppercase text-[#777777] hover:text-[#111111]"
@@ -74,7 +74,7 @@ export default async function StudioPage() {
             </Reveal>
 
             <Reveal delay={0.08} className="lg:col-span-4">
-              <p className="text-[0.9375rem] leading-[1.85] text-[#777777]">
+              <p className="text-base leading-[1.68] text-[#3F3F3F]">
                 {studio.introParagraph1}
               </p>
             </Reveal>
@@ -82,7 +82,7 @@ export default async function StudioPage() {
         </section>
 
         {/* Studio Threshold Photograph & Philosophy */}
-        <section className="border-t border-[#E5E5E3] bg-[#FAFAFA] py-20 md:py-28">
+        <section className="border-t border-[#E5E5E3] bg-[#FAFAFA] py-12 md:py-16">
           <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-6">
@@ -133,7 +133,7 @@ export default async function StudioPage() {
                           <h2 className="font-editorial text-2xl font-normal text-[#111111]">
                             {item.title}
                           </h2>
-                          <p className="mt-2 text-sm leading-[1.8] text-[#777777]">
+                          <p className="mt-2 text-base leading-[1.68] text-[#3F3F3F]">
                             {item.body}
                           </p>
                         </div>
@@ -147,7 +147,7 @@ export default async function StudioPage() {
         </section>
 
         {/* Capabilities & Working Methodology */}
-        <section className="border-t border-[#E5E5E3] bg-white py-20 md:py-28">
+        <section className="border-t border-[#E5E5E3] bg-white py-12 md:py-16">
           <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
             <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
               <div className="lg:col-span-6">
@@ -164,7 +164,7 @@ export default async function StudioPage() {
                       <h3 className="font-editorial mt-1 text-2xl font-normal text-[#111111]">
                         {service.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-[1.8] text-[#777777]">
+                      <p className="mt-2 text-base leading-[1.68] text-[#3F3F3F]">
                         {service.description}
                       </p>
                     </li>
@@ -183,7 +183,7 @@ export default async function StudioPage() {
                       <p className="text-xs tracking-[0.18em] text-[#777777]">
                         {stage.number} · {stage.title}
                       </p>
-                      <p className="mt-2 text-sm leading-[1.8] text-[#777777]">
+                      <p className="mt-2 text-base leading-[1.68] text-[#3F3F3F]">
                         {stage.description}
                       </p>
                     </li>
@@ -197,7 +197,7 @@ export default async function StudioPage() {
         {/* Closing CTA */}
         <section
           data-nav-theme="dark"
-          className="bg-[#111111] py-20 text-white md:py-28"
+          className="bg-[#111111] py-14 text-white md:py-20"
         >
           <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 px-6 md:flex-row md:items-end md:px-12 lg:px-16">
             <div>

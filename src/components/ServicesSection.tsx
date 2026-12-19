@@ -19,13 +19,13 @@ export function ServicesSection({
   return (
     <section
       id="services"
-      className="border-t border-[#E5E5E3] bg-white py-20 md:py-32 lg:py-40"
+      className="scroll-mt-20 border-t border-[#E5E5E3] bg-white py-12 md:py-16 lg:py-20"
       aria-labelledby="services-heading"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
-        <div className="grid grid-cols-1 items-end gap-8 border-b border-[#E5E5E3] pb-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-end gap-6 border-b border-[#E5E5E3] pb-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <p className="eyebrow mb-4 flex items-center gap-2.5 text-[#777777]">
+            <p className="eyebrow mb-3 flex items-center gap-2.5 text-[#525252]">
               <span
                 className="inline-block h-1.5 w-1.5 bg-[#111111]"
                 aria-hidden="true"
@@ -42,7 +42,7 @@ export function ServicesSection({
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-5">
-            <p className="max-w-md text-[0.9375rem] leading-[1.8] text-[#777777] lg:ml-auto">
+            <p className="max-w-md text-base leading-[1.68] text-[#3F3F3F] lg:ml-auto">
               Focused architectural and interior services tailored to the scale,
               brief, and requirements of each project.
             </p>
@@ -53,7 +53,7 @@ export function ServicesSection({
         <div className="divide-y divide-[#E5E5E3] border-b border-[#E5E5E3]">
           {serviceList.map((service, idx) => (
             <Reveal key={service.number} delay={idx * 0.05}>
-              <article className="group relative grid grid-cols-1 items-center gap-8 py-10 transition-colors duration-300 hover:bg-[#FAFAFA] md:grid-cols-12 md:px-4 md:py-12">
+              <article className="group relative grid grid-cols-1 items-center gap-6 py-7 transition-colors duration-300 hover:bg-[#FAFAFA] md:grid-cols-12 md:px-4 md:py-9">
                 {/* Animated 1px architectural hairline draw on hover */}
                 {!prefersReducedMotion && (
                   <span
@@ -64,7 +64,7 @@ export function ServicesSection({
 
                 {/* Number */}
                 <div className="md:col-span-2">
-                  <span className="text-xs font-medium tracking-[0.22em] text-[#777777] transition-colors group-hover:text-[#111111]">
+                  <span className="text-xs font-medium tracking-[0.2em] text-[#525252] transition-colors group-hover:text-[#111111]">
                     {service.number} —
                   </span>
                 </div>
@@ -74,11 +74,11 @@ export function ServicesSection({
                   <h3 className="font-editorial text-3xl leading-[1.1] font-normal text-[#111111] transition-transform duration-500 ease-out group-hover:translate-x-1 md:text-4xl">
                     {service.title}
                   </h3>
-                  <p className="mt-3 max-w-xl text-[0.9375rem] leading-[1.8] text-[#777777]">
+                  <p className="mt-3 max-w-xl text-base leading-[1.68] text-[#3F3F3F]">
                     {service.description}
                   </p>
                   {service.detailNote && (
-                    <p className="mt-4 text-[0.6875rem] tracking-[0.18em] uppercase text-[#777777]">
+                    <p className="mt-3.5 text-xs tracking-[0.16em] uppercase text-[#525252]">
                       {service.detailNote}
                     </p>
                   )}
