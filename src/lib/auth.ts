@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 import { dbQuery } from "@/lib/db";
 
 export const SESSION_COOKIE_NAME = "aloy_admin_session";
-const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+const SESSION_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours (short-lived, revocable)
 const OTP_TTL_MS = 10 * 60 * 1000; // 10 minutes
 const MAX_OTP_ATTEMPTS = 5;
 
@@ -231,24 +231,49 @@ export async function destroyAdminSession(): Promise<void> {
   }
 }
 
+export async function revokeAllSessionsForEmail(email: string): Promise<number> {
+  const normalized = email.trim().toLowerCase();
+  const res = await dbQuery("DELETE FROM sessions WHERE email = ?", [normalized]);
+  await dbQuery("UPDATE auth_codes SET used = 1 WHERE email = ? AND used = 0", [
+    normalized,
+  ]);
+  return res.changes;
+}
+
 export function verifyCsrfOrigin(request: Request): boolean {
   const method = request.method.toUpperCase();
   if (method === "GET" || method === "HEAD" || method === "OPTIONS") {
     return true;
   }
 
-  const origin = request.headers.get("origin");
   const host = request.headers.get("host");
-  if (!origin || !host) {
-    return true;
+  if (!host) return false;
+
+  const origin = request.headers.get("origin");
+  if (origin) {
+    try {
+      return new URL(origin).host === host;
+    } catch {
+      return false;
+    }
   }
 
-  try {
-    const originHost = new URL(origin).host;
-    return originHost === host;
-  } catch {
+  const referer = request.headers.get("referer");
+  if (referer) {
+    try {
+      return new URL(referer).host === host;
+    } catch {
+      return false;
+    }
+  }
+
+  // Allow non-browser same-origin test requests only when sec-fetch-site isn't cross-site
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none") {
     return false;
   }
+
+  return true;
 }
 
 export async function requireAdminApi(request: Request): Promise<

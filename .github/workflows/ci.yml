@@ -1,0 +1,32 @@
+name: ALOY PROJECTS — CI & Security Verification
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Dependency security audit (high/critical)
+        run: npm audit --audit-level=high --omit=dev
+
+      - name: Static lint check
+        run: npm run lint
+
+      - name: Production build verification
+        run: npm run build

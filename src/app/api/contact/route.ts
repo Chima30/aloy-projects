@@ -1,4 +1,12 @@
+import crypto from "node:crypto";
 import { NextResponse } from "next/server";
+import { checkRateLimit, verifyCsrfOrigin } from "@/lib/auth";
+import {
+  cleanText,
+  getClientIp,
+  logAuditEvent,
+  parseJsonBody,
+} from "@/lib/security";
 
 interface InquiryPayload {
   fullName?: string;
@@ -8,29 +16,54 @@ interface InquiryPayload {
   projectLocation?: string;
   timeline?: string;
   description?: string;
+  /** Hidden anti-spam honeypot field — must remain empty */
+  website?: string;
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SUSPICIOUS_PAYLOAD_REGEX = /<\s*script|javascript:|data:text\/html/i;
 
 export async function POST(request: Request) {
-  let body: InquiryPayload;
-
-  try {
-    body = (await request.json()) as InquiryPayload;
-  } catch {
+  if (!verifyCsrfOrigin(request)) {
     return NextResponse.json(
-      { ok: false, message: "Invalid JSON payload." },
-      { status: 400 }
+      { ok: false, message: "Invalid request origin." },
+      { status: 403 }
     );
   }
 
-  const fullName = (body.fullName ?? "").trim();
-  const email = (body.email ?? "").trim();
-  const phone = (body.phone ?? "").trim();
-  const projectType = (body.projectType ?? "").trim();
-  const projectLocation = (body.projectLocation ?? "").trim();
-  const timeline = (body.timeline ?? "").trim();
-  const description = (body.description ?? "").trim();
+  const clientIp = getClientIp(request);
+  const rl = await checkRateLimit(`contact:${clientIp}`, 5, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    await logAuditEvent("rate_limit_triggered", clientIp, request, "Contact form rate-limited");
+    return NextResponse.json(
+      {
+        ok: false,
+        message: `Too many inquiries submitted. Please wait ${rl.retryAfterSec} seconds or message us directly on WhatsApp.`,
+      },
+      { status: 429 }
+    );
+  }
+
+  const parsed = await parseJsonBody<InquiryPayload>(request, 16 * 1024);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.data;
+
+  // Silent honeypot spam rejection
+  if (body.website && String(body.website).trim().length > 0) {
+    await logAuditEvent("contact_spam_blocked", clientIp, request, "Honeypot field triggered");
+    return NextResponse.json({
+      ok: true,
+      message: "Thank you. Your project inquiry has been received.",
+    });
+  }
+
+  const fullName = cleanText(body.fullName, 120);
+  const email = cleanText(body.email, 254).toLowerCase();
+  const phone = cleanText(body.phone, 40);
+  const projectType = cleanText(body.projectType, 80);
+  const projectLocation = cleanText(body.projectLocation, 160);
+  const timeline = cleanText(body.timeline, 80);
+  const description = cleanText(body.description, 3000);
 
   if (!fullName || fullName.length < 2) {
     return NextResponse.json(
@@ -57,9 +90,36 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        message: "Please share a brief description of your project (at least 10 characters).",
+        message:
+          "Please share a brief description of your project (at least 10 characters).",
       },
       { status: 400 }
+    );
+  }
+
+  const combined = `${fullName} ${projectLocation} ${description}`;
+  if (SUSPICIOUS_PAYLOAD_REGEX.test(combined)) {
+    await logAuditEvent("contact_spam_blocked", email, request, "Malicious script pattern rejected");
+    return NextResponse.json(
+      { ok: false, message: "Unsupported characters detected in submission." },
+      { status: 400 }
+    );
+  }
+
+  // Duplicate submission protection (5-minute window)
+  const dedupeHash = crypto
+    .createHash("sha256")
+    .update(`${email}:${description.slice(0, 200)}`)
+    .digest("hex")
+    .slice(0, 24);
+  const dedupe = await checkRateLimit(`contact-dup:${dedupeHash}`, 1, 5 * 60 * 1000);
+  if (!dedupe.allowed) {
+    return NextResponse.json(
+      {
+        ok: false,
+        message: "This inquiry was already submitted recently. Please wait a few minutes before resending.",
+      },
+      { status: 429 }
     );
   }
 
@@ -69,7 +129,6 @@ export async function POST(request: Request) {
     process.env.CONTACT_FROM_EMAIL || "ALOY PROJECTS <onboarding@resend.dev>";
   const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
 
-  // Option 1: Deliver via Resend email API when configured
   if (resendApiKey && contactToEmail) {
     const emailResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -96,9 +155,16 @@ export async function POST(request: Request) {
           description,
         ].join("\n"),
       }),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!emailResponse.ok) {
+      await logAuditEvent(
+        "contact_delivery_error",
+        email,
+        request,
+        `Resend returned HTTP ${emailResponse.status}`
+      );
       return NextResponse.json(
         {
           ok: false,
@@ -109,6 +175,7 @@ export async function POST(request: Request) {
       );
     }
 
+    await logAuditEvent("contact_submitted", email, request, `Inquiry (${projectType})`);
     return NextResponse.json({
       ok: true,
       message:
@@ -116,7 +183,6 @@ export async function POST(request: Request) {
     });
   }
 
-  // Option 2: Deliver via configured Webhook (Formspree, Make, Zapier, CRM, etc.)
   if (webhookUrl) {
     const webhookResponse = await fetch(webhookUrl, {
       method: "POST",
@@ -132,6 +198,7 @@ export async function POST(request: Request) {
         timeline,
         description,
       }),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!webhookResponse.ok) {
@@ -145,6 +212,7 @@ export async function POST(request: Request) {
       );
     }
 
+    await logAuditEvent("contact_submitted", email, request, `Webhook inquiry (${projectType})`);
     return NextResponse.json({
       ok: true,
       message:
@@ -152,7 +220,6 @@ export async function POST(request: Request) {
     });
   }
 
-  // Transparently report missing credentials rather than pretending email was sent
   return NextResponse.json(
     {
       ok: false,

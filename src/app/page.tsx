@@ -16,15 +16,26 @@ import {
   HeroToJournalBridge,
   JournalToStudioBridge,
 } from "@/components/SpatialTransitions";
-import { getSiteContent, listProjects } from "@/lib/cms";
+import { getSiteContent, listProjects, type CmsProject, type EditableSiteContent } from "@/lib/cms";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [publishedProjects, siteContent] = await Promise.all([
-    listProjects({ status: "published" }),
-    getSiteContent(),
-  ]);
+  let publishedProjects: CmsProject[] = [];
+  let siteContent: EditableSiteContent | undefined;
+
+  try {
+    const [projectsRes, contentRes] = await Promise.all([
+      listProjects({ status: "published" }),
+      getSiteContent(),
+    ]);
+    publishedProjects = projectsRes;
+    siteContent = contentRes;
+  } catch {
+    // Graceful failover: if D1 is temporarily unavailable, public sections render clean static baseline
+    publishedProjects = [];
+    siteContent = undefined;
+  }
 
   const featuredProjects = publishedProjects.filter((p) => p.featured);
   const journalProjects =
@@ -36,17 +47,17 @@ export default async function HomePage() {
       <ScrollProgressLine />
       <Navbar variant="solid" />
       <main>
-        <HeroSection content={siteContent.hero} />
+        <HeroSection content={siteContent?.hero} />
         <HeroToJournalBridge />
         <SpatialJournal projects={journalProjects} showViewAllLink />
         <JournalToStudioBridge />
-        <StudioSection content={siteContent.studio} />
+        <StudioSection content={siteContent?.studio} />
         <TransformationExperience />
-        <ServicesSection services={siteContent.services} />
+        <ServicesSection services={siteContent?.services} />
         <ProcessSection />
-        <TestimonialsSection testimonials={siteContent.testimonials} />
+        <TestimonialsSection testimonials={siteContent?.testimonials} />
         {/* InstagramSection archived in src/components/InstagramSection.tsx until real studio photos are ready */}
-        <ContactSection content={siteContent.contact} />
+        <ContactSection content={siteContent?.contact} />
       </main>
       <Footer />
     </>

@@ -81,6 +81,7 @@ async function queryCloudflareD1<T = Record<string, unknown>>(
       },
       body: JSON.stringify({ sql, params }),
       cache: "no-store",
+      signal: AbortSignal.timeout(8000),
     }
   );
 

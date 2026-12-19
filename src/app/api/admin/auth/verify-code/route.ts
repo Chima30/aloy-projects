@@ -6,6 +6,7 @@ import {
   verifyCsrfOrigin,
   verifyOneTimeCode,
 } from "@/lib/auth";
+import { getClientIp, logAuditEvent, parseJsonBody } from "@/lib/security";
 
 export async function POST(request: Request) {
   if (!verifyCsrfOrigin(request)) {
@@ -15,18 +16,14 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: { email?: string; code?: string };
-  try {
-    body = (await request.json()) as { email?: string; code?: string };
-  } catch {
-    return NextResponse.json(
-      { ok: false, message: "Invalid request payload." },
-      { status: 400 }
-    );
-  }
+  const parsed = await parseJsonBody<{ email?: string; code?: string }>(
+    request,
+    4096
+  );
+  if (!parsed.ok) return parsed.response;
 
-  const email = (body.email ?? "").trim().toLowerCase();
-  const code = (body.code ?? "").trim();
+  const email = (parsed.data.email ?? "").trim().toLowerCase();
+  const code = (parsed.data.code ?? "").trim();
 
   if (!email || !/^\d{6}$/.test(code)) {
     return NextResponse.json(
@@ -35,13 +32,19 @@ export async function POST(request: Request) {
     );
   }
 
-  const clientIp =
-    request.headers.get("cf-connecting-ip") ||
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "local";
-
-  const rl = await checkRateLimit(`otp-verify:${clientIp}:${email}`, 10, 15 * 60 * 1000);
+  const clientIp = getClientIp(request);
+  const rl = await checkRateLimit(
+    `otp-verify:${clientIp}:${email}`,
+    8,
+    15 * 60 * 1000
+  );
   if (!rl.allowed) {
+    await logAuditEvent(
+      "rate_limit_triggered",
+      email,
+      request,
+      "OTP verification rate-limited"
+    );
     return NextResponse.json(
       {
         ok: false,
@@ -53,13 +56,21 @@ export async function POST(request: Request) {
 
   const verified = await verifyOneTimeCode(email, code);
   if (!verified.ok) {
+    await logAuditEvent(
+      "auth_login_failed",
+      email,
+      request,
+      "Invalid, expired, or unauthorized OTP attempt"
+    );
     return NextResponse.json(
-      { ok: false, message: verified.error || "Invalid verification code." },
+      { ok: false, message: "Invalid or expired verification code." },
       { status: 401 }
     );
   }
 
   const { token, expiresAt } = await createAdminSession(email);
+  await logAuditEvent("auth_login_success", email, request, "Session issued");
+
   const response = NextResponse.json({
     ok: true,
     email,

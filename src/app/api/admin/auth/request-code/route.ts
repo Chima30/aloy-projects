@@ -6,8 +6,11 @@ import {
   isEmailAllowed,
   verifyCsrfOrigin,
 } from "@/lib/auth";
+import { getClientIp, logAuditEvent, parseJsonBody } from "@/lib/security";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const GENERIC_SENT_MESSAGE =
+  "If this email address is authorized for ALOY PROJECTS studio access, a 6-digit verification code has been sent.";
 
 export async function POST(request: Request) {
   if (!verifyCsrfOrigin(request)) {
@@ -17,64 +20,59 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: { email?: string };
-  try {
-    body = (await request.json()) as { email?: string };
-  } catch {
-    return NextResponse.json(
-      { ok: false, message: "Invalid request payload." },
-      { status: 400 }
-    );
-  }
+  const parsed = await parseJsonBody<{ email?: string }>(request, 4096);
+  if (!parsed.ok) return parsed.response;
 
-  const email = (body.email ?? "").trim().toLowerCase();
-  if (!EMAIL_REGEX.test(email)) {
+  const email = (parsed.data.email ?? "").trim().toLowerCase();
+  if (!EMAIL_REGEX.test(email) || email.length > 254) {
     return NextResponse.json(
       { ok: false, message: "Please enter a valid email address." },
       { status: 400 }
     );
   }
 
-  // Rate limit: max 6 code requests per 15 minutes per email/IP
-  const clientIp =
-    request.headers.get("cf-connecting-ip") ||
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "local";
+  const clientIp = getClientIp(request);
 
-  const rl = await checkRateLimit(`otp-req:${clientIp}:${email}`, 6, 15 * 60 * 1000);
-  if (!rl.allowed) {
+  // Rate limit per IP + per email to resist brute force & email flooding
+  const ipRl = await checkRateLimit(`otp-req-ip:${clientIp}`, 12, 15 * 60 * 1000);
+  const emailRl = await checkRateLimit(
+    `otp-req:${clientIp}:${email}`,
+    6,
+    15 * 60 * 1000
+  );
+  if (!ipRl.allowed || !emailRl.allowed) {
+    const retry = Math.max(ipRl.retryAfterSec, emailRl.retryAfterSec);
+    await logAuditEvent("rate_limit_triggered", email, request, "OTP request rate-limited");
     return NextResponse.json(
       {
         ok: false,
-        message: `Too many login attempts. Please wait ${rl.retryAfterSec} seconds before trying again.`,
+        message: `Too many login attempts. Please wait ${retry} seconds before trying again.`,
       },
       { status: 429 }
     );
   }
 
+  // Production safety: if no approved emails are configured, admin access stays disabled
   if (getAllowedAdminEmails().length === 0) {
     return NextResponse.json(
-      {
-        ok: false,
-        message:
-          "Owner email allowlist is not configured yet. Set ADMIN_ALLOWED_EMAILS in environment variables.",
-      },
+      { ok: false, message: "Studio administration is currently disabled." },
       { status: 503 }
     );
   }
 
+  // Anti-enumeration: never disclose whether an email is on the allowlist
   if (!isEmailAllowed(email)) {
-    return NextResponse.json(
-      {
-        ok: false,
-        message:
-          "This email address is not authorized to access the ALOY PROJECTS studio dashboard.",
-      },
-      { status: 403 }
+    await logAuditEvent(
+      "auth_login_rejected",
+      email,
+      request,
+      "Unapproved email attempted OTP sign-in"
     );
+    return NextResponse.json({ ok: true, message: GENERIC_SENT_MESSAGE });
   }
 
   const { code } = await createVerificationCode(email);
+  await logAuditEvent("auth_code_requested", email, request, "OTP generated");
 
   const resendApiKey = process.env.RESEND_API_KEY;
   const fromEmail =
@@ -102,42 +100,42 @@ export async function POST(request: Request) {
           "If you did not request this sign-in, you can safely ignore this email.",
         ].join("\n"),
       }),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!emailRes.ok) {
+      await logAuditEvent(
+        "auth_email_error",
+        email,
+        request,
+        `Resend returned HTTP ${emailRes.status}`
+      );
       return NextResponse.json(
         {
           ok: false,
-          message:
-            "Unable to deliver the verification code email right now. Please check email provider settings.",
+          message: "Unable to deliver verification email right now. Please try again shortly.",
         },
         { status: 502 }
       );
     }
 
-    return NextResponse.json({
-      ok: true,
-      message: "A 6-digit verification code has been sent to your approved email.",
-    });
+    return NextResponse.json({ ok: true, message: GENERIC_SENT_MESSAGE });
   }
 
-  // Local testing mode (only when ALLOW_DEV_OTP_PREVIEW=true in local env)
-  if (process.env.ALLOW_DEV_OTP_PREVIEW === "true") {
-    console.info(`[ALOY ADMIN OTP] ${email} -> ${code}`);
+  // Strictly non-production local dev preview only
+  if (
+    process.env.NODE_ENV !== "production" &&
+    process.env.ALLOW_DEV_OTP_PREVIEW === "true"
+  ) {
     return NextResponse.json({
       ok: true,
-      message:
-        "Local preview mode active (RESEND_API_KEY not configured). Use the one-time code below to sign in.",
+      message: GENERIC_SENT_MESSAGE,
       devPreviewCode: code,
     });
   }
 
   return NextResponse.json(
-    {
-      ok: false,
-      message:
-        "Email delivery is not configured (set RESEND_API_KEY for production OTP email delivery).",
-    },
+    { ok: false, message: "Authentication email service is not configured." },
     { status: 503 }
   );
 }

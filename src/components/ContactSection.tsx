@@ -14,6 +14,7 @@ interface FormState {
   projectLocation: string;
   timeline: string;
   description: string;
+  website: string;
 }
 
 const INITIAL_STATE: FormState = {
@@ -24,6 +25,7 @@ const INITIAL_STATE: FormState = {
   projectLocation: "",
   timeline: "3–6 Months",
   description: "",
+  website: "",
 };
 
 const PROJECT_TYPES = [
@@ -263,6 +265,20 @@ export function ContactSection({
                 <p className="mt-2 text-xs leading-relaxed text-ivory/60">
                   Share the essentials of your space, timeline, and aspirations.
                 </p>
+              </div>
+
+              {/* Hidden anti-spam honeypot field — real visitors never see or fill this */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.website}
+                  onChange={(e) => updateField("website", e.target.value)}
+                />
               </div>
 
               <div className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2">

@@ -1913,6 +1913,28 @@ export function AdminDashboardClient({
             </div>
 
             <div className="border border-hairline bg-cream/45 p-6">
+              <p className="eyebrow text-bronze">Session Security</p>
+              <h2 className="font-editorial mt-2 text-2xl font-light text-charcoal">
+                Revoke All Active Sessions
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-stone">
+                Immediately invalidate every active owner sign-in session across
+                all browsers and phones. You will be redirected to sign in again.
+              </p>
+              <button
+                type="button"
+                onClick={async () => {
+                  await fetch("/api/admin/auth/revoke-all", { method: "POST" });
+                  router.push("/admin/login");
+                  router.refresh();
+                }}
+                className="mt-5 inline-flex items-center gap-2 border border-charcoal px-6 py-3 text-[0.7rem] font-medium tracking-[0.2em] uppercase text-charcoal hover:bg-obsidian hover:text-ivory"
+              >
+                <span>Revoke All Sessions</span>
+              </button>
+            </div>
+
+            <div className="border border-hairline bg-cream/45 p-6">
               <p className="eyebrow text-bronze">Data Backup</p>
               <h2 className="font-editorial mt-2 text-2xl font-light text-charcoal">
                 Download Complete Content Backup
