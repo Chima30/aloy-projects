@@ -13,12 +13,12 @@ binding = "ASSETS"
 # Non-secret runtime variables (Secrets like ADMIN_SESSION_SECRET, CLOUDFLARE_API_TOKEN,
 # and RESEND_API_KEY stay encrypted in Cloudflare Dashboard)
 [vars]
-ADMIN_ALLOWED_EMAILS = "johnchimz15@gmail.com"
+ADMIN_ALLOWED_EMAILS = "johnchimz15@gmail.com,hopeyanthony61@gmail.com"
 ALLOW_DEV_OTP_PREVIEW = "false"
 CLOUDFLARE_ACCOUNT_ID = "142bcd6ec5a52895c3b39e9408dabd57"
 CLOUDFLARE_D1_DATABASE_ID = "47cb2992-223e-43ad-a902-fb204ecac79d"
 CLOUDFLARE_KV_NAMESPACE_ID = "542e402668f44e7cbaea37917903b66d"
-CONTACT_TO_EMAIL = "johnchimz15@gmail.com"
+CONTACT_TO_EMAIL = "aloyprojectsltd@gmail.com"
 
 # Cloudflare D1 Database (Provisioned & schema applied)
 [[d1_databases]]
@@ -36,7 +36,7 @@ id = "542e402668f44e7cbaea37917903b66d"
 name = "aloy-projects-staging"
 
 [env.staging.vars]
-ADMIN_ALLOWED_EMAILS = "johnchimz15@gmail.com"
+ADMIN_ALLOWED_EMAILS = "johnchimz15@gmail.com,hopeyanthony61@gmail.com"
 ALLOW_DEV_OTP_PREVIEW = "false"
 CLOUDFLARE_ACCOUNT_ID = "142bcd6ec5a52895c3b39e9408dabd57"
-CONTACT_TO_EMAIL = "johnchimz15@gmail.com"
+CONTACT_TO_EMAIL = "aloyprojectsltd@gmail.com"

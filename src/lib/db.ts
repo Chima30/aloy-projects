@@ -241,7 +241,7 @@ async function ensureSeeded(): Promise<void> {
           whatsappNumber: SEED_SITE.whatsappNumber,
           instagramUrl: SEED_SITE.instagram,
           instagramHandle: SEED_SITE.instagramHandle,
-          studioEmail: "",
+          studioEmail: "aloyprojectsltd@gmail.com",
           studioLocation: "",
         },
         testimonials: [],

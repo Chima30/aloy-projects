@@ -602,7 +602,7 @@ const DEFAULT_SITE_CONTENT: EditableSiteContent = {
     whatsappNumber: DEFAULT_SITE.whatsappNumber,
     instagramUrl: DEFAULT_SITE.instagram,
     instagramHandle: DEFAULT_SITE.instagramHandle,
-    studioEmail: "",
+    studioEmail: "aloyprojectsltd@gmail.com",
     studioLocation: "",
   },
   testimonials: [],
