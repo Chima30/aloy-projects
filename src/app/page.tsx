@@ -1,19 +1,14 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
+import { AboutHomeSection } from "@/components/AboutHomeSection";
 import { SpatialJournal } from "@/components/SpatialJournal";
 import { FounderSection } from "@/components/FounderSection";
-import { StudioSection } from "@/components/StudioSection";
-import { TransformationExperience } from "@/components/TransformationExperience";
 import { ServicesSection } from "@/components/ServicesSection";
 import { ProcessSection } from "@/components/ProcessSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { ScrollProgressLine } from "@/components/Reveal";
-import {
-  HeroToJournalBridge,
-  JournalToStudioBridge,
-} from "@/components/SpatialTransitions";
 import {
   getSiteContent,
   listProjects,
@@ -48,21 +43,31 @@ export default async function HomePage() {
       <ScrollProgressLine />
       <Navbar variant="transparent" />
       <main>
+        {/* 01 — HOME / HERO */}
         <HeroSection
           content={siteContent?.hero}
           whatsappNumber={siteContent?.contact.whatsappNumber}
         />
-        <HeroToJournalBridge />
+
+        {/* 02 — ABOUT US (Immediately after Hero) */}
+        <AboutHomeSection content={siteContent?.studio} />
+
+        {/* 03 — OUR PROJECTS */}
         <SpatialJournal projects={journalProjects} showViewAllLink />
+
+        {/* 04 — FOUNDER — HOPE */}
         <FounderSection
           content={siteContent?.founder}
           whatsappNumber={siteContent?.contact.whatsappNumber}
         />
-        <JournalToStudioBridge />
-        <StudioSection content={siteContent?.studio} />
-        <TransformationExperience />
+
+        {/* 05 — OUR SERVICES (Asymmetrical Editorial Showcase) */}
         <ServicesSection services={siteContent?.services} />
+
+        {/* 06 — DESIGN PROCESS */}
         <ProcessSection />
+
+        {/* 07 — CONTACT / PROJECT INQUIRY */}
         <TestimonialsSection testimonials={siteContent?.testimonials} />
         <ContactSection content={siteContent?.contact} />
       </main>

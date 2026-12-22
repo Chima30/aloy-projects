@@ -413,27 +413,31 @@ export function SpatialJournal({
   return (
     <section
       id="projects"
-      className="scroll-mt-20 bg-white py-12 md:py-16 lg:py-20"
+      className="scroll-mt-20 border-t border-[#E5E5E3] bg-[#FAFAFA] py-14 md:py-20 lg:py-24"
       aria-labelledby="spatial-journal-heading"
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
         {/* Sharp Editorial Header */}
         <div className="grid grid-cols-1 items-end gap-6 border-b border-[#E5E5E3] pb-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <p className="eyebrow mb-3 flex items-center gap-2.5 text-[#525252]">
-              <span
-                className="inline-block h-1.5 w-1.5 bg-[#111111]"
-                aria-hidden="true"
-              />
-              <span>Our Projects</span>
-            </p>
+            <div className="mb-4 flex items-center gap-3">
+              <span className="text-xs font-medium tracking-[0.2em] text-[#777777]">
+                02
+              </span>
+              <span className="h-px w-8 bg-[#E5E5E3]" aria-hidden="true" />
+              <span className="text-xs font-medium tracking-[0.2em] uppercase text-[#777777]">
+                Selected Works
+              </span>
+            </div>
             <h2
               id="spatial-journal-heading"
-              className="font-editorial text-4xl leading-[1.04] font-normal tracking-[-0.02em] text-[#111111] sm:text-5xl lg:text-6xl"
+              className="text-3xl leading-[1.08] font-semibold tracking-[0.04em] uppercase text-[#111111] sm:text-4xl lg:text-[2.65rem]"
             >
-              Our Projects —{" "}
-              <span className="italic">proportion and light.</span>
+              OUR PROJECTS
             </h2>
+            <p className="font-editorial mt-3 text-xl font-normal italic text-[#525252] sm:text-2xl">
+              Curated interiors shaped by proportion and light.
+            </p>
           </Reveal>
 
           <Reveal
