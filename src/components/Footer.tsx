@@ -62,9 +62,15 @@ export function Footer() {
           <div className="md:col-span-5">
             <Link
               href="/"
-              className="text-sm font-medium tracking-[0.28em] uppercase text-ivory"
+              className="inline-flex items-center gap-3 text-sm font-medium tracking-[0.28em] uppercase text-ivory"
             >
-              {SITE.name}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/aloy-logo.jpg"
+                alt="ALOY PROJECTS logo"
+                className="h-9 w-9 object-contain mix-blend-screen"
+              />
+              <span>{SITE.name}</span>
             </Link>
             <p className="font-editorial mt-4 text-2xl font-light italic text-ivory/80">
               &ldquo;{SITE.tagline}&rdquo;

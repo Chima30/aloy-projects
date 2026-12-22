@@ -3,256 +3,224 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { NAV_LINKS, SITE } from "@/data/site";
-import { EDITORIAL_EASE, RollText } from "@/components/Reveal";
+import { EDITORIAL_EASE } from "@/components/Reveal";
 
 interface NavbarProps {
+  /** "transparent" for the homepage full-bleed Hero, "solid" for inner pages */
   variant?: "transparent" | "solid";
 }
 
-export function Navbar({ variant = "solid" }: NavbarProps) {
-  const [scrolled, setScrolled] = useState(false);
+export function Navbar({ variant = "transparent" }: NavbarProps) {
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const [overDarkSection, setOverDarkSection] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("home");
-  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const evaluateHeaderState = () => {
+    const evaluateSurface = () => {
       const y = window.scrollY;
-      setScrolled(y > 24);
+      setScrolledPastHero(y > window.innerHeight * 0.78);
 
-      const headerMid = 40;
+      const triggerY = 44;
       const darkSections = document.querySelectorAll<HTMLElement>(
         '[data-nav-theme="dark"]'
       );
       let isDark = false;
       darkSections.forEach((section) => {
         const rect = section.getBoundingClientRect();
-        if (rect.top <= headerMid && rect.bottom >= headerMid) {
+        if (rect.top <= triggerY && rect.bottom >= triggerY) {
           isDark = true;
         }
       });
       setOverDarkSection(isDark);
-
-      const sectionIds = ["home", "projects", "studio", "services", "contact"];
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= 180 && rect.bottom >= 180) {
-          setActiveSection(id);
-          break;
-        }
-      }
     };
 
-    evaluateHeaderState();
-    window.addEventListener("scroll", evaluateHeaderState, { passive: true });
-    window.addEventListener("resize", evaluateHeaderState, { passive: true });
+    evaluateSurface();
+    window.addEventListener("scroll", evaluateSurface, { passive: true });
+    window.addEventListener("resize", evaluateSurface, { passive: true });
     return () => {
-      window.removeEventListener("scroll", evaluateHeaderState);
-      window.removeEventListener("resize", evaluateHeaderState);
+      window.removeEventListener("scroll", evaluateSurface);
+      window.removeEventListener("resize", evaluateSurface);
     };
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [mobileOpen]);
+  }, [menuOpen]);
 
   useEffect(() => {
-    if (!mobileOpen) return;
+    if (!menuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mobileOpen]);
+  }, [menuOpen]);
 
-  const headerSurfaceClass = mobileOpen
-    ? "bg-[#111111] text-white border-b border-white/15"
-    : overDarkSection
-      ? "bg-[#111111]/95 text-white backdrop-blur-md border-b border-white/12"
-      : scrolled || variant === "solid"
-        ? "bg-white/95 text-[#111111] backdrop-blur-md border-b border-[#E5E5E3]"
-        : "bg-white text-[#111111] border-b border-transparent";
+  const isLightBackdrop =
+    variant === "solid" ? !overDarkSection : scrolledPastHero && !overDarkSection;
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-[70] transition-colors duration-400 ease-out ${headerSurfaceClass}`}
-      >
-        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 md:px-12 lg:px-16">
-          {/* Minimal Wordmark */}
-          <Link
-            href="/"
-            onClick={() => setMobileOpen(false)}
-            className="text-[0.8125rem] font-semibold tracking-[0.26em] uppercase transition-opacity hover:opacity-65"
-            aria-label="ALOY PROJECTS — Home"
-          >
-            {SITE.name}
-          </Link>
-
-          {/* Architectural Desktop Navigation */}
-          <nav
-            aria-label="Primary navigation"
-            onMouseLeave={() => setHoveredLink(null)}
-            className="hidden items-center gap-9 md:flex lg:gap-11"
-          >
-            {NAV_LINKS.map((item) => {
-              const sectionKey = item.href.replace("/#", "");
-              const isActive = activeSection === sectionKey;
-              const isDimmed = hoveredLink !== null && hoveredLink !== item.label;
-
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onMouseEnter={() => setHoveredLink(item.label)}
-                  className={`roll-trigger editorial-link relative py-1 text-[0.72rem] font-medium tracking-[0.18em] uppercase transition-opacity duration-300 ${
-                    isDimmed ? "opacity-35" : "opacity-100"
-                  }`}
-                >
-                  <RollText text={item.label} />
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-dot"
-                      transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
-                      className="absolute -bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current"
-                      aria-hidden="true"
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Discreet Start a Project CTA + Bespoke Mobile Trigger */}
-          <div className="flex items-center gap-5">
-            <Link
-              href="/#contact"
-              className="roll-trigger hidden items-center gap-1.5 border-b border-current pb-0.5 text-[0.72rem] font-medium tracking-[0.16em] uppercase transition-opacity hover:opacity-65 lg:inline-flex"
-            >
-              <RollText text="Start a Project" />
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-expanded={mobileOpen}
-              aria-label={
-                mobileOpen ? "Close navigation menu" : "Open navigation menu"
-              }
-              className="group inline-flex items-center gap-3 py-2 md:hidden"
-            >
-              <span className="text-[0.65rem] font-medium tracking-[0.22em] uppercase">
-                {mobileOpen ? "Close" : "Menu"}
-              </span>
-              <span className="relative flex h-4 w-6 flex-col items-end justify-center gap-1.5">
-                <span
-                  className={`block h-px w-6 bg-current transition-transform duration-300 ease-out ${
-                    mobileOpen ? "translate-y-[3.5px] rotate-45" : ""
-                  }`}
-                />
-                <span
-                  className={`block h-px bg-current transition-all duration-300 ease-out ${
-                    mobileOpen
-                      ? "w-6 -translate-y-[3.5px] -rotate-45"
-                      : "w-4 group-hover:w-6"
-                  }`}
-                />
-              </span>
-            </button>
+      {/* Minimal Floating Top-Right Menu Trigger (plus subtle back-to-home logo on inner pages) */}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-[70]">
+        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 md:px-10 lg:px-14">
+          {/* Show subtle wordmark on inner pages or after scrolling past homepage hero */}
+          <div className="pointer-events-auto">
+            {(variant === "solid" || scrolledPastHero) && (
+              <Link
+                href="/"
+                onClick={() => setMenuOpen(false)}
+                className={`inline-flex items-center gap-2.5 rounded-full px-3.5 py-2 text-xs font-semibold tracking-[0.24em] uppercase transition-colors duration-300 ${
+                  isLightBackdrop
+                    ? "bg-white/90 text-[#111111] shadow-xs backdrop-blur-md hover:opacity-70"
+                    : "bg-[#111111]/65 text-white backdrop-blur-md hover:bg-[#111111]/85"
+                }`}
+                aria-label="ALOY PROJECTS — Home"
+              >
+                <span>{SITE.name}</span>
+              </Link>
+            )}
           </div>
+
+          {/* Floating Menu = Pill */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className={`pointer-events-auto inline-flex items-center gap-3 rounded-xl px-5 py-2.5 text-sm font-medium tracking-[0.04em] transition-all duration-300 ${
+              menuOpen
+                ? "bg-white text-[#111111]"
+                : isLightBackdrop
+                  ? "border border-[#E5E5E3] bg-white/95 text-[#111111] shadow-xs backdrop-blur-md hover:border-[#111111]"
+                  : "border border-white/15 bg-[#111111]/45 text-white backdrop-blur-md hover:bg-[#111111]/70"
+            }`}
+          >
+            <span>{menuOpen ? "Close" : "Menu"}</span>
+            {menuOpen ? (
+              <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <span
+                className="flex flex-col items-end justify-center gap-[4px]"
+                aria-hidden="true"
+              >
+                <span className="block h-[1.5px] w-4 bg-current" />
+                <span className="block h-[1.5px] w-3 bg-current" />
+              </span>
+            )}
+          </button>
         </div>
       </header>
 
-      {/* Bespoke Full-Screen Mobile Navigation */}
+      {/* Full-Height Dark Architectural Right-Side Drawer */}
       <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation"
-            initial={
-              prefersReducedMotion
-                ? { opacity: 1 }
-                : { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }
-            }
-            animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
-            exit={
-              prefersReducedMotion
-                ? { opacity: 0 }
-                : { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }
-            }
-            transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
-            className="fixed inset-0 z-[60] flex flex-col justify-between bg-[#111111] px-6 pt-28 pb-10 text-white md:hidden"
-          >
-            <nav
-              aria-label="Mobile navigation links"
-              className="divide-y divide-white/12 border-t border-b border-white/12"
-            >
-              {NAV_LINKS.map((item, idx) => (
-                <motion.div
-                  key={item.label}
-                  initial={
-                    prefersReducedMotion
-                      ? { opacity: 1 }
-                      : { opacity: 0, y: 16 }
-                  }
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: prefersReducedMotion ? 0 : 0.05 * idx + 0.08,
-                    ease: EDITORIAL_EASE,
-                  }}
-                >
-                  <Link
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="group flex items-baseline justify-between py-4"
-                  >
-                    <span className="font-editorial text-4xl font-normal tracking-tight text-white transition-opacity group-hover:opacity-65">
-                      {item.label}
-                    </span>
-                    <span className="text-[0.6875rem] tracking-[0.2em] text-white/45">
-                      0{idx + 1}
-                    </span>
-                  </Link>
-                </motion.div>
-              ))}
-            </nav>
+        {menuOpen && (
+          <>
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              onClick={() => setMenuOpen(false)}
+              className="fixed inset-0 z-[60] bg-black/55 backdrop-blur-xs"
+            />
 
-            <div className="space-y-4 pt-8">
-              <p className="eyebrow text-white/45">{SITE.statement}</p>
-              <div className="flex flex-col gap-3">
+            <motion.aside
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site navigation"
+              initial={
+                prefersReducedMotion ? { opacity: 1 } : { x: "100%" }
+              }
+              animate={{ x: "0%" }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { x: "100%" }}
+              transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+              className="fixed top-0 right-0 bottom-0 z-[65] flex w-full max-w-md flex-col justify-between bg-[#111111] px-8 pt-24 pb-10 text-white shadow-2xl sm:px-12"
+            >
+              <div>
+                <div className="mb-10 flex items-center gap-3 border-b border-white/12 pb-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/aloy-logo.jpg"
+                    alt="ALOY PROJECTS monogram"
+                    className="h-9 w-9 object-contain mix-blend-screen"
+                  />
+                  <span className="text-xs font-medium tracking-[0.26em] uppercase text-white/90">
+                    {SITE.name}
+                  </span>
+                </div>
+
+                <nav
+                  aria-label="Primary navigation"
+                  className="divide-y divide-white/10"
+                >
+                  {NAV_LINKS.map((item, idx) => (
+                    <motion.div
+                      key={item.label}
+                      initial={
+                        prefersReducedMotion
+                          ? { opacity: 1 }
+                          : { opacity: 0, y: 12 }
+                      }
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.4,
+                        delay: prefersReducedMotion ? 0 : 0.05 * idx + 0.08,
+                        ease: EDITORIAL_EASE,
+                      }}
+                    >
+                      <Link
+                        href={item.href}
+                        onClick={() => setMenuOpen(false)}
+                        className="group flex items-baseline justify-between py-5"
+                      >
+                        <span className="font-editorial text-4xl font-normal text-white transition-opacity group-hover:opacity-65">
+                          {item.label}
+                        </span>
+                        <span className="text-xs tracking-[0.2em] text-white/45">
+                          0{idx + 1}
+                        </span>
+                      </Link>
+                    </motion.div>
+                  ))}
+                </nav>
+              </div>
+
+              <div className="space-y-4 border-t border-white/12 pt-7">
                 <a
                   href={SITE.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between bg-white px-5 py-3.5 text-[0.7rem] font-medium tracking-[0.2em] uppercase text-[#111111]"
+                  className="inline-flex w-full items-center justify-between bg-white px-5 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-[#111111] transition-colors hover:bg-[#F1F1EF]"
                 >
-                  <span>Start a Project on WhatsApp</span>
+                  <span>Book a Consultation</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
-                <a
-                  href={SITE.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between border border-white/20 px-5 py-3 text-[0.6875rem] tracking-[0.2em] uppercase text-white/80 hover:border-white"
-                >
-                  <span>Instagram — {SITE.instagramHandle}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+
+                <div className="flex items-center justify-between pt-2 text-xs text-white/60">
+                  <a
+                    href={SITE.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 tracking-[0.14em] uppercase hover:text-white"
+                  >
+                    <span>Instagram</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <span className="tracking-[0.18em] uppercase">
+                    ALOY PROJECTS
+                  </span>
+                </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.aside>
+          </>
         )}
       </AnimatePresence>
     </>

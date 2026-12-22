@@ -425,13 +425,13 @@ export function SpatialJournal({
                 className="inline-block h-1.5 w-1.5 bg-[#111111]"
                 aria-hidden="true"
               />
-              <span>Selected Projects</span>
+              <span>Our Projects</span>
             </p>
             <h2
               id="spatial-journal-heading"
               className="font-editorial text-4xl leading-[1.04] font-normal tracking-[-0.02em] text-[#111111] sm:text-5xl lg:text-6xl"
             >
-              Curated spaces in{" "}
+              Our Projects —{" "}
               <span className="italic">proportion and light.</span>
             </h2>
           </Reveal>
