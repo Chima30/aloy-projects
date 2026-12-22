@@ -1,11 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { SITE } from "@/data/site";
 import type { EditableSiteContent } from "@/lib/cms";
-import { ImageReveal, Reveal, RollText } from "@/components/Reveal";
+import { ImageReveal, Reveal } from "@/components/Reveal";
 
 interface FounderSectionProps {
   content?: EditableSiteContent["founder"];
@@ -29,12 +26,7 @@ const FOUNDER_DETAIL_STRIP = [
 
 export function FounderSection({
   content,
-  whatsappNumber,
 }: FounderSectionProps) {
-  const waNumber = whatsappNumber || SITE.whatsappNumber;
-  const whatsappUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(
-    SITE.whatsappMessage
-  )}`;
 
   const name = content?.name || "Hope";
   const role = content?.role || "Founder, ALOY PROJECTS";
@@ -139,29 +131,6 @@ export function FounderSection({
                 </p>
               </Reveal>
             )}
-
-            <Reveal
-              delay={0.18}
-              className="mt-8 flex flex-wrap items-center gap-7"
-            >
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="roll-trigger inline-flex items-center gap-2 bg-[#111111] px-6 py-3.5 text-xs font-medium tracking-[0.18em] uppercase text-white transition-colors hover:bg-[#202020]"
-              >
-                <RollText text="Book a Consultation" />
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-
-              <Link
-                href="/about"
-                className="roll-trigger editorial-link text-xs font-medium tracking-[0.18em] uppercase text-[#111111]"
-              >
-                <RollText text="About Us" />
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </Reveal>
           </div>
         </div>
       </div>
