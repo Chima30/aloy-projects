@@ -420,15 +420,6 @@ export function SpatialJournal({
         {/* Sharp Editorial Header */}
         <div className="grid grid-cols-1 items-end gap-6 border-b border-[#E5E5E3] pb-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="text-xs font-medium tracking-[0.2em] text-[#777777]">
-                02
-              </span>
-              <span className="h-px w-8 bg-[#E5E5E3]" aria-hidden="true" />
-              <span className="text-xs font-medium tracking-[0.2em] uppercase text-[#777777]">
-                Selected Works
-              </span>
-            </div>
             <h2
               id="spatial-journal-heading"
               className="text-3xl leading-[1.08] font-semibold tracking-[0.04em] uppercase text-[#111111] sm:text-4xl lg:text-[2.65rem]"

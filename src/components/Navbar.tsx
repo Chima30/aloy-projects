@@ -185,9 +185,6 @@ export function Navbar({ variant = "transparent" }: NavbarProps) {
                         <span className="font-editorial text-4xl font-normal text-white transition-opacity group-hover:opacity-65">
                           {item.label}
                         </span>
-                        <span className="text-xs tracking-[0.2em] text-white/45">
-                          0{idx + 1}
-                        </span>
                       </Link>
                     </motion.div>
                   ))}

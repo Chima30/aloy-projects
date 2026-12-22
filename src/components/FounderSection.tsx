@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { EditableSiteContent } from "@/lib/cms";
 import { ImageReveal, Reveal } from "@/components/Reveal";
+import { AloyLogo } from "@/components/AloyLogo";
 
 interface FounderSectionProps {
   content?: EditableSiteContent["founder"];
@@ -24,10 +25,7 @@ const FOUNDER_DETAIL_STRIP = [
   },
 ] as const;
 
-export function FounderSection({
-  content,
-}: FounderSectionProps) {
-
+export function FounderSection({ content }: FounderSectionProps) {
   const name = content?.name || "Hope";
   const role = content?.role || "Founder, ALOY PROJECTS";
   const intro1 =
@@ -39,7 +37,10 @@ export function FounderSection({
   const quote =
     content?.philosophyQuote ||
     "A truly timeless space never shouts — it welcomes you in through light, proportion, and honest material.";
-  const portraitImage = content?.portraitImage || "/images/material-craft.jpg";
+
+  const rawPortrait = content?.portraitImage?.trim() || "";
+  const hasCustomPortrait =
+    Boolean(rawPortrait) && rawPortrait !== "/images/material-craft.jpg";
   const portraitAlt = content?.portraitAlt || `${name} — ${role}`;
 
   return (
@@ -50,22 +51,34 @@ export function FounderSection({
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Editorial Founder Portrait Frame (replaceable in /admin) */}
+          {/* Founder Portrait Frame — shows ALOY PROJECTS logo until Hope uploads her real portrait in /admin */}
           <div className="lg:col-span-5">
             <ImageReveal>
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F1F1EF]">
-                <Image
-                  src={portraitImage}
-                  alt={portraitAlt}
-                  fill
-                  unoptimized={
-                    portraitImage.startsWith("/api/media/") ||
-                    portraitImage.startsWith("http")
-                  }
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                />
-              </div>
+              {hasCustomPortrait ? (
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F1F1EF]">
+                  <Image
+                    src={rawPortrait}
+                    alt={portraitAlt}
+                    fill
+                    unoptimized={
+                      rawPortrait.startsWith("/api/media/") ||
+                      rawPortrait.startsWith("http")
+                    }
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover"
+                  />
+                </div>
+              ) : (
+                <div className="relative flex aspect-[3/4] w-full flex-col items-center justify-center overflow-hidden bg-[#111111] px-8 text-white">
+                  <AloyLogo markHeight={64} showWordmark={false} />
+                  <p className="mt-7 text-xs font-medium tracking-[0.28em] uppercase text-white/85">
+                    ALOY PROJECTS
+                  </p>
+                  <p className="mt-2 text-[0.7rem] tracking-[0.2em] uppercase text-white/45">
+                    {name} · Founder
+                  </p>
+                </div>
+              )}
             </ImageReveal>
             <div className="mt-3 flex items-center justify-between text-[0.7rem] tracking-[0.16em] uppercase text-[#777777]">
               <span>{name}</span>
@@ -76,15 +89,9 @@ export function FounderSection({
           {/* Founder Editorial Copy & Tactile Strip */}
           <div className="lg:col-span-7 lg:pl-4">
             <Reveal>
-              <div className="mb-4 flex items-center gap-3">
-                <span className="text-xs font-medium tracking-[0.2em] text-[#777777]">
-                  03
-                </span>
-                <span className="h-px w-8 bg-[#E5E5E3]" aria-hidden="true" />
-                <span className="text-xs font-semibold tracking-[0.24em] uppercase text-[#111111]">
-                  FOUNDER
-                </span>
-              </div>
+              <p className="mb-3 text-xs font-semibold tracking-[0.24em] uppercase text-[#777777]">
+                FOUNDER
+              </p>
 
               <h2
                 id="founder-heading"

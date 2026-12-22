@@ -7,6 +7,7 @@ import type { CmsProject, EditableSiteContent } from "@/lib/cms";
 import { SITE } from "@/data/site";
 import { ImageReveal, Reveal, RollText } from "@/components/Reveal";
 import { ServicesSection } from "@/components/ServicesSection";
+import { AloyLogo } from "@/components/AloyLogo";
 
 interface AboutPageViewProps {
   siteContent: EditableSiteContent;
@@ -66,7 +67,10 @@ export function AboutPageView({ siteContent, projects }: AboutPageViewProps) {
   const closingProject = featuredProjects[3];
 
   const aboutImage = studio.studioImage || "/images/studio-threshold.jpg";
-  const founderPortrait = founder.portraitImage || "/images/material-craft.jpg";
+  const rawFounderPortrait = founder.portraitImage?.trim() || "";
+  const hasCustomFounderPortrait =
+    Boolean(rawFounderPortrait) &&
+    rawFounderPortrait !== "/images/material-craft.jpg";
 
   return (
     <main className="bg-white pt-20 text-[#111111]">
@@ -86,16 +90,16 @@ export function AboutPageView({ siteContent, projects }: AboutPageViewProps) {
             className="hidden items-center gap-7 text-[0.7rem] font-medium tracking-[0.18em] uppercase text-[#525252] md:flex"
           >
             <a href="#about-us" className="transition-colors hover:text-[#111111]">
-              01 About Us
+              About Us
             </a>
             <a href="#our-projects" className="transition-colors hover:text-[#111111]">
-              02 Our Projects
+              Our Projects
             </a>
             <a href="#founder" className="transition-colors hover:text-[#111111]">
-              03 Founder
+              Founder
             </a>
             <a href="#our-services" className="transition-colors hover:text-[#111111]">
-              04 Our Services
+              Our Services
             </a>
           </nav>
         </div>
@@ -114,16 +118,6 @@ export function AboutPageView({ siteContent, projects }: AboutPageViewProps) {
             {/* Left Column: Structured Editorial Introduction */}
             <div className="lg:col-span-5">
               <Reveal>
-                <div className="mb-5 flex items-center gap-3">
-                  <span className="text-xs font-medium tracking-[0.2em] text-[#777777]">
-                    01
-                  </span>
-                  <span className="h-px w-8 bg-[#E5E5E3]" aria-hidden="true" />
-                  <span className="text-xs font-medium tracking-[0.2em] uppercase text-[#777777]">
-                    ALOY PROJECTS
-                  </span>
-                </div>
-
                 <h1
                   id="about-us-heading"
                   className="text-3xl leading-[1.08] font-semibold tracking-[0.04em] uppercase text-[#111111] sm:text-4xl lg:text-[2.65rem]"
@@ -178,7 +172,7 @@ export function AboutPageView({ siteContent, projects }: AboutPageViewProps) {
 
               <div className="mt-3 flex items-center justify-between text-[0.7rem] tracking-[0.16em] uppercase text-[#777777]">
                 <span>Architecture · Material · Atmosphere</span>
-                <span>01 / 04</span>
+                <span>ALOY PROJECTS</span>
               </div>
 
               <div className="mt-8 grid grid-cols-1 gap-6 border-t border-[#E5E5E3] pt-7 sm:grid-cols-3">
@@ -210,15 +204,6 @@ export function AboutPageView({ siteContent, projects }: AboutPageViewProps) {
           {/* Chapter Header */}
           <div className="flex flex-col justify-between gap-6 border-b border-[#E5E5E3] pb-8 md:flex-row md:items-end">
             <div>
-              <div className="mb-4 flex items-center gap-3">
-                <span className="text-xs font-medium tracking-[0.2em] text-[#777777]">
-                  02
-                </span>
-                <span className="h-px w-8 bg-[#E5E5E3]" aria-hidden="true" />
-                <span className="text-xs font-medium tracking-[0.2em] uppercase text-[#777777]">
-                  Selected Works
-                </span>
-              </div>
               <h2
                 id="our-projects-heading"
                 className="text-3xl leading-[1.08] font-semibold tracking-[0.04em] uppercase text-[#111111] sm:text-4xl"
@@ -462,19 +447,31 @@ export function AboutPageView({ siteContent, projects }: AboutPageViewProps) {
             {/* Prominent Editorial Founder Portrait (replaceable in /admin) */}
             <div className="lg:col-span-5">
               <ImageReveal>
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F1F1EF]">
-                  <Image
-                    src={founderPortrait}
-                    alt={
-                      founder.portraitAlt ||
-                      `${founder.name} — ${founder.role}`
-                    }
-                    fill
-                    unoptimized={isExternalOrMedia(founderPortrait)}
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-center"
-                  />
-                </div>
+                {hasCustomFounderPortrait ? (
+                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F1F1EF]">
+                    <Image
+                      src={rawFounderPortrait}
+                      alt={
+                        founder.portraitAlt ||
+                        `${founder.name} — ${founder.role}`
+                      }
+                      fill
+                      unoptimized={isExternalOrMedia(rawFounderPortrait)}
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                ) : (
+                  <div className="relative flex aspect-[3/4] w-full flex-col items-center justify-center overflow-hidden bg-[#111111] px-8 text-white">
+                    <AloyLogo markHeight={64} showWordmark={false} />
+                    <p className="mt-7 text-xs font-medium tracking-[0.28em] uppercase text-white/85">
+                      ALOY PROJECTS
+                    </p>
+                    <p className="mt-2 text-[0.7rem] tracking-[0.2em] uppercase text-white/45">
+                      {founder.name} · Founder
+                    </p>
+                  </div>
+                )}
               </ImageReveal>
               <div className="mt-3 flex items-center justify-between text-[0.7rem] tracking-[0.16em] uppercase text-[#777777]">
                 <span>{founder.name}</span>
@@ -485,18 +482,12 @@ export function AboutPageView({ siteContent, projects }: AboutPageViewProps) {
             {/* Right Column: FOUNDER Heading, Hope Designation, Tactile Triptych, Bio */}
             <div className="lg:col-span-7 lg:pl-4">
               <Reveal>
-                <div className="mb-4 flex items-center gap-3">
-                  <span className="text-xs font-medium tracking-[0.2em] text-[#777777]">
-                    03
-                  </span>
-                  <span className="h-px w-8 bg-[#E5E5E3]" aria-hidden="true" />
-                  <h2
-                    id="founder-chapter-heading"
-                    className="text-xs font-semibold tracking-[0.24em] uppercase text-[#111111]"
-                  >
-                    FOUNDER
-                  </h2>
-                </div>
+                <h2
+                  id="founder-chapter-heading"
+                  className="mb-3 text-xs font-semibold tracking-[0.24em] uppercase text-[#777777]"
+                >
+                  FOUNDER
+                </h2>
 
                 <p className="text-3xl leading-[1.1] font-semibold tracking-[0.02em] text-[#111111] sm:text-4xl lg:text-[2.75rem]">
                   {founder.name}
@@ -566,7 +557,6 @@ export function AboutPageView({ siteContent, projects }: AboutPageViewProps) {
       <ServicesSection
         services={services}
         sectionId="our-services"
-        chapterNumber="04"
       />
 
       {/* Closing Enquiry Band */}

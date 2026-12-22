@@ -21,9 +21,7 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { label: "Home", href: "/#home" },
-  { label: "About Us", href: "/#about" },
   { label: "Projects", href: "/#projects" },
-  { label: "Founder", href: "/#founder" },
   { label: "Services", href: "/#services" },
   { label: "Contact", href: "/#contact" },
 ] as const;

@@ -56,16 +56,6 @@ export function AboutHomeSection({
           {/* Left Column: Editorial Brand Introduction */}
           <div className="lg:col-span-5">
             <Reveal>
-              <div className="mb-5 flex items-center gap-3">
-                <span className="text-xs font-medium tracking-[0.2em] text-[#777777]">
-                  01
-                </span>
-                <span className="h-px w-8 bg-[#E5E5E3]" aria-hidden="true" />
-                <span className="text-xs font-medium tracking-[0.2em] uppercase text-[#777777]">
-                  ALOY PROJECTS
-                </span>
-              </div>
-
               <h2
                 id="about-home-heading"
                 className="text-3xl leading-[1.08] font-semibold tracking-[0.04em] uppercase text-[#111111] sm:text-4xl lg:text-[2.65rem]"
