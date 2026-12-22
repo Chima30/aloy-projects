@@ -4,17 +4,37 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SITE } from "@/data/site";
+import type { EditableSiteContent } from "@/lib/cms";
 import { ImageReveal, Reveal, RollText } from "@/components/Reveal";
 
-export function FounderSection({
-  whatsappNumber,
-}: {
+interface FounderSectionProps {
+  content?: EditableSiteContent["founder"];
   whatsappNumber?: string;
-}) {
+}
+
+export function FounderSection({
+  content,
+  whatsappNumber,
+}: FounderSectionProps) {
   const waNumber = whatsappNumber || SITE.whatsappNumber;
   const whatsappUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(
     SITE.whatsappMessage
   )}`;
+
+  const name = content?.name || "Hope";
+  const role = content?.role || "Founder, ALOY PROJECTS";
+  const intro1 =
+    content?.introParagraph1 ||
+    "Hope leads ALOY PROJECTS with an architectural eye for proportion, tactile honesty, and calm spatial flow — guiding each interior from initial spatial study through final styling.";
+  const intro2 =
+    content?.introParagraph2 ||
+    "Her approach centres on listening closely to how clients live, gather, and move through their environments, translating those rhythms into refined, enduring spaces rather than fleeting trends.";
+  const quote =
+    content?.philosophyQuote ||
+    "A truly timeless space never shouts — it welcomes you in through light, proportion, and honest material.";
+  const portraitImage = content?.portraitImage || "/images/material-craft.jpg";
+  const portraitAlt =
+    content?.portraitAlt || `${name} — ${role}`;
 
   return (
     <section
@@ -24,14 +44,18 @@ export function FounderSection({
     >
       <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Editorial Founder Portrait / Studio Frame */}
+          {/* Editorial Founder Portrait Frame (replaceable in /admin) */}
           <div className="lg:col-span-5">
             <ImageReveal>
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F1F1EF]">
                 <Image
-                  src="/images/material-craft.jpg"
-                  alt="ALOY PROJECTS — Architectural vision and studio leadership"
+                  src={portraitImage}
+                  alt={portraitAlt}
                   fill
+                  unoptimized={
+                    portraitImage.startsWith("/api/media/") ||
+                    portraitImage.startsWith("http")
+                  }
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover"
                 />
@@ -39,7 +63,7 @@ export function FounderSection({
             </ImageReveal>
           </div>
 
-          {/* About the Founder Editorial Copy */}
+          {/* Founder Editorial Copy */}
           <div className="lg:col-span-7 lg:pl-6">
             <Reveal>
               <p className="eyebrow mb-4 flex items-center gap-2.5 text-[#525252]">
@@ -47,48 +71,36 @@ export function FounderSection({
                   className="inline-block h-1.5 w-1.5 bg-[#111111]"
                   aria-hidden="true"
                 />
-                <span>About the Founder</span>
+                <span>Founder</span>
               </p>
 
               <h2
                 id="founder-heading"
-                className="font-editorial text-4xl leading-[1.06] font-normal tracking-[-0.02em] text-[#111111] sm:text-5xl lg:text-[3.5rem]"
+                className="text-3xl leading-[1.08] font-semibold tracking-[0.02em] text-[#111111] sm:text-4xl lg:text-[2.75rem]"
               >
-                Leading with quiet clarity,{" "}
-                <span className="italic">craft, and spatial vision.</span>
+                {name}
               </h2>
+              <p className="mt-1.5 text-lg text-[#525252]">{role}</p>
             </Reveal>
 
             <Reveal
               delay={0.08}
-              className="mt-7 space-y-5 text-base leading-[1.68] text-[#3F3F3F]"
+              className="mt-6 max-w-[54ch] space-y-4 text-base leading-[1.68] text-[#3F3F3F]"
             >
-              <p>
-                Founded on the conviction that exceptional interiors begin with
-                architectural honesty, ALOY PROJECTS is led with a hands-on
-                commitment to proportion, tactile materiality, and calm everyday
-                living.
-              </p>
-              <p>
-                From the earliest spatial sketches to the final placement of
-                stone, timber, and light, every commission receives personal
-                creative direction — ensuring each environment reflects the
-                character and rhythm of the people who inhabit it.
-              </p>
+              <p>{intro1}</p>
+              <p>{intro2}</p>
             </Reveal>
 
-            <Reveal
-              delay={0.14}
-              className="mt-8 border-l border-[#111111] pl-6"
-            >
-              <p className="font-editorial text-2xl leading-[1.38] font-normal italic text-[#111111]">
-                &ldquo;A truly timeless space never shouts — it welcomes you in
-                through light, proportion, and honest material.&rdquo;
-              </p>
-              <p className="eyebrow mt-3 text-[#525252]">
-                Founder &amp; Creative Director · ALOY PROJECTS
-              </p>
-            </Reveal>
+            {quote && (
+              <Reveal
+                delay={0.14}
+                className="mt-7 border-l border-[#111111] pl-5"
+              >
+                <p className="font-editorial max-w-[46ch] text-2xl leading-[1.38] font-normal italic text-[#111111]">
+                  &ldquo;{quote}&rdquo;
+                </p>
+              </Reveal>
+            )}
 
             <Reveal
               delay={0.18}
@@ -105,10 +117,10 @@ export function FounderSection({
               </a>
 
               <Link
-                href="/studio"
+                href="/about"
                 className="roll-trigger editorial-link text-xs font-medium tracking-[0.18em] uppercase text-[#111111]"
               >
-                <RollText text="Read Our Story" />
+                <RollText text="About Us" />
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </Reveal>

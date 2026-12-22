@@ -10,6 +10,7 @@ import {
 const VALID_SECTIONS = new Set<keyof EditableSiteContent>([
   "hero",
   "studio",
+  "founder",
   "services",
   "contact",
   "testimonials",
@@ -50,6 +51,8 @@ export async function PUT(request: Request) {
   const content = await updateSiteContent(body.section, body.value);
   revalidatePath("/");
   revalidatePath("/projects");
+  revalidatePath("/about");
+  revalidatePath("/studio");
 
   return NextResponse.json({
     ok: true,

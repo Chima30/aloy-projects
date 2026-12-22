@@ -78,6 +78,15 @@ export interface EditableSiteContent {
     studioImage: string;
     studioImageAlt: string;
   };
+  founder: {
+    name: string;
+    role: string;
+    introParagraph1: string;
+    introParagraph2: string;
+    philosophyQuote: string;
+    portraitImage: string;
+    portraitAlt: string;
+  };
   services: ServiceItem[];
   contact: {
     headlineLine1: string;
@@ -570,7 +579,7 @@ export async function deleteCategory(id: string): Promise<boolean> {
 }
 
 // Website Content
-const DEFAULT_SITE_CONTENT: EditableSiteContent = {
+export const DEFAULT_SITE_CONTENT: EditableSiteContent = {
   hero: {
     statement: DEFAULT_SITE.statement,
     headlineLine1: "Interiors shaped by",
@@ -592,6 +601,18 @@ const DEFAULT_SITE_CONTENT: EditableSiteContent = {
     studioImage: "/images/studio-threshold.jpg",
     studioImageAlt:
       "Quiet arched plaster threshold with stone plinth and diagonal natural sunlight",
+  },
+  founder: {
+    name: "Hope",
+    role: "Founder, ALOY PROJECTS",
+    introParagraph1:
+      "Hope leads ALOY PROJECTS with an architectural eye for proportion, tactile honesty, and calm spatial flow — guiding each interior from initial spatial study through final styling.",
+    introParagraph2:
+      "Her approach centres on listening closely to how clients live, gather, and move through their environments, translating those rhythms into refined, enduring spaces rather than fleeting trends.",
+    philosophyQuote:
+      "A truly timeless space never shouts — it welcomes you in through light, proportion, and honest material.",
+    portraitImage: "/images/material-craft.jpg",
+    portraitAlt: "Hope — Founder, ALOY PROJECTS (replace with founder portrait in Admin)",
   },
   services: DEFAULT_SERVICES,
   contact: {
@@ -616,6 +637,7 @@ export async function getSiteContent(): Promise<EditableSiteContent> {
   const merged: EditableSiteContent = {
     hero: { ...DEFAULT_SITE_CONTENT.hero },
     studio: { ...DEFAULT_SITE_CONTENT.studio },
+    founder: { ...DEFAULT_SITE_CONTENT.founder },
     services: [...DEFAULT_SITE_CONTENT.services],
     contact: { ...DEFAULT_SITE_CONTENT.contact },
     testimonials: [],
@@ -630,6 +652,11 @@ export async function getSiteContent(): Promise<EditableSiteContent> {
     } else if (row.key === "studio") {
       merged.studio = {
         ...merged.studio,
+        ...safeJsonParse(row.value_json, {}),
+      };
+    } else if (row.key === "founder") {
+      merged.founder = {
+        ...merged.founder,
         ...safeJsonParse(row.value_json, {}),
       };
     } else if (row.key === "services") {

@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { NAV_LINKS, SITE } from "@/data/site";
 import { EDITORIAL_EASE } from "@/components/Reveal";
+import { AloyLogo } from "@/components/AloyLogo";
 
 interface NavbarProps {
   /** "transparent" for the homepage full-bleed Hero, "solid" for inner pages */
@@ -76,14 +77,12 @@ export function Navbar({ variant = "transparent" }: NavbarProps) {
               <Link
                 href="/"
                 onClick={() => setMenuOpen(false)}
-                className={`inline-flex items-center gap-2.5 rounded-full px-3.5 py-2 text-xs font-semibold tracking-[0.24em] uppercase transition-colors duration-300 ${
-                  isLightBackdrop
-                    ? "bg-white/90 text-[#111111] shadow-xs backdrop-blur-md hover:opacity-70"
-                    : "bg-[#111111]/65 text-white backdrop-blur-md hover:bg-[#111111]/85"
+                className={`inline-flex items-center transition-opacity duration-300 hover:opacity-70 ${
+                  isLightBackdrop ? "text-[#111111]" : "text-white"
                 }`}
                 aria-label="ALOY PROJECTS — Home"
               >
-                <span>{SITE.name}</span>
+                <AloyLogo markHeight={26} />
               </Link>
             )}
           </div>
@@ -145,16 +144,8 @@ export function Navbar({ variant = "transparent" }: NavbarProps) {
               className="fixed top-0 right-0 bottom-0 z-[65] flex w-full max-w-md flex-col justify-between bg-[#111111] px-8 pt-24 pb-10 text-white shadow-2xl sm:px-12"
             >
               <div>
-                <div className="mb-10 flex items-center gap-3 border-b border-white/12 pb-6">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/images/aloy-logo.png"
-                    alt="ALOY PROJECTS monogram"
-                    className="h-7 w-auto object-contain"
-                  />
-                  <span className="text-xs font-medium tracking-[0.26em] uppercase text-white/90">
-                    {SITE.name}
-                  </span>
+                <div className="mb-10 flex items-center border-b border-white/12 pb-6 text-white">
+                  <AloyLogo markHeight={28} />
                 </div>
 
                 <nav

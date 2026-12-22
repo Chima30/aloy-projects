@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { NAV_LINKS, SITE } from "@/data/site";
 import { EDITORIAL_EASE, Reveal, RollText } from "@/components/Reveal";
+import { AloyLogo } from "@/components/AloyLogo";
 
 const KINETIC_VERBS = ["compose", "shape", "craft", "design"] as const;
 
@@ -62,15 +63,10 @@ export function Footer() {
           <div className="md:col-span-5">
             <Link
               href="/"
-              className="inline-flex items-center gap-3 text-sm font-medium tracking-[0.28em] uppercase text-ivory"
+              className="inline-flex items-center text-ivory transition-opacity hover:opacity-80"
+              aria-label="ALOY PROJECTS — Home"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/aloy-logo.png"
-                alt="ALOY PROJECTS logo"
-                className="h-7 w-auto object-contain"
-              />
-              <span>{SITE.name}</span>
+              <AloyLogo markHeight={30} />
             </Link>
             <p className="font-editorial mt-4 text-2xl font-light italic text-ivory/80">
               &ldquo;{SITE.tagline}&rdquo;

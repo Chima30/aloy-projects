@@ -185,7 +185,7 @@ export function AdminDashboardClient({
   );
   const [savingProject, setSavingProject] = useState(false);
   const [mediaPickerTarget, setMediaPickerTarget] = useState<
-    "hero" | "gallery" | "site-hero" | "site-studio" | null
+    "hero" | "gallery" | "site-hero" | "site-studio" | "site-founder" | null
   >(null);
 
   // Media upload state
@@ -570,6 +570,15 @@ export function AdminDashboardClient({
           ...siteContent.studio,
           studioImage: asset.url,
           studioImageAlt: asset.altText || siteContent.studio.studioImageAlt,
+        },
+      });
+    } else if (mediaPickerTarget === "site-founder") {
+      setSiteContent({
+        ...siteContent,
+        founder: {
+          ...siteContent.founder,
+          portraitImage: asset.url,
+          portraitAlt: asset.altText || siteContent.founder.portraitAlt,
         },
       });
     }
@@ -1769,7 +1778,118 @@ export function AdminDashboardClient({
                   }
                   className="bg-obsidian px-6 py-2.5 text-[0.6875rem] tracking-[0.2em] uppercase text-ivory hover:bg-bronze"
                 >
-                  {savingContent === "studio" ? "Saving..." : "Save Studio"}
+                  {savingContent === "studio" ? "Saving..." : "Save About Us"}
+                </button>
+              </div>
+            </section>
+
+            {/* Founder (Hope) Content */}
+            <section className="space-y-5 border border-hairline bg-cream/35 p-6">
+              <h2 className="font-editorial text-2xl font-light text-charcoal">
+                Founder — Hope
+              </h2>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className={labelClass}>Founder Name</label>
+                  <input
+                    value={siteContent.founder.name}
+                    onChange={(e) =>
+                      setSiteContent({
+                        ...siteContent,
+                        founder: {
+                          ...siteContent.founder,
+                          name: e.target.value,
+                        },
+                      })
+                    }
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>Role / Designation</label>
+                  <input
+                    value={siteContent.founder.role}
+                    onChange={(e) =>
+                      setSiteContent({
+                        ...siteContent,
+                        founder: {
+                          ...siteContent.founder,
+                          role: e.target.value,
+                        },
+                      })
+                    }
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+              <div>
+                <label className={labelClass}>Personal Introduction</label>
+                <textarea
+                  rows={3}
+                  value={siteContent.founder.introParagraph1}
+                  onChange={(e) =>
+                    setSiteContent({
+                      ...siteContent,
+                      founder: {
+                        ...siteContent.founder,
+                        introParagraph1: e.target.value,
+                      },
+                    })
+                  }
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>Design Philosophy &amp; Approach</label>
+                <textarea
+                  rows={3}
+                  value={siteContent.founder.introParagraph2}
+                  onChange={(e) =>
+                    setSiteContent({
+                      ...siteContent,
+                      founder: {
+                        ...siteContent.founder,
+                        introParagraph2: e.target.value,
+                      },
+                    })
+                  }
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>Founder Quote (optional)</label>
+                <textarea
+                  rows={2}
+                  value={siteContent.founder.philosophyQuote}
+                  onChange={(e) =>
+                    setSiteContent({
+                      ...siteContent,
+                      founder: {
+                        ...siteContent.founder,
+                        philosophyQuote: e.target.value,
+                      },
+                    })
+                  }
+                  className={inputClass}
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <button
+                  type="button"
+                  onClick={() => setMediaPickerTarget("site-founder")}
+                  className="border border-charcoal/25 px-4 py-2 text-[0.65rem] tracking-[0.18em] uppercase hover:bg-ivory"
+                >
+                  Change Founder Portrait
+                </button>
+                <button
+                  type="button"
+                  disabled={savingContent === "founder"}
+                  onClick={() =>
+                    handleSaveContentSection("founder", siteContent.founder)
+                  }
+                  className="bg-obsidian px-6 py-2.5 text-[0.6875rem] tracking-[0.2em] uppercase text-ivory hover:bg-bronze"
+                >
+                  {savingContent === "founder" ? "Saving..." : "Save Founder"}
                 </button>
               </div>
             </section>

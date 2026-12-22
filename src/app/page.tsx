@@ -54,7 +54,10 @@ export default async function HomePage() {
         />
         <HeroToJournalBridge />
         <SpatialJournal projects={journalProjects} showViewAllLink />
-        <FounderSection whatsappNumber={siteContent?.contact.whatsappNumber} />
+        <FounderSection
+          content={siteContent?.founder}
+          whatsappNumber={siteContent?.contact.whatsappNumber}
+        />
         <JournalToStudioBridge />
         <StudioSection content={siteContent?.studio} />
         <TransformationExperience />

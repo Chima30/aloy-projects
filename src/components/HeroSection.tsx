@@ -7,6 +7,7 @@ import { useRef } from "react";
 import { SITE } from "@/data/site";
 import type { EditableSiteContent } from "@/lib/cms";
 import { EDITORIAL_EASE, RollText } from "@/components/Reveal";
+import { AloyLogo } from "@/components/AloyLogo";
 
 interface HeroSectionProps {
   content?: EditableSiteContent["hero"];
@@ -83,22 +84,9 @@ export function HeroSection({ content, whatsappNumber }: HeroSectionProps) {
         <Link
           href="/"
           aria-label="ALOY PROJECTS — Home"
-          className="inline-flex items-center gap-3 transition-opacity hover:opacity-80"
+          className="inline-flex items-center text-white transition-opacity hover:opacity-80"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/aloy-logo.png"
-            alt="ALOY PROJECTS logo"
-            className="h-8 w-auto object-contain sm:h-9"
-          />
-          <span className="flex flex-col text-left leading-[1.15]">
-            <span className="text-[0.7rem] font-semibold tracking-[0.28em] uppercase text-white">
-              ALOY
-            </span>
-            <span className="text-[0.65rem] font-normal tracking-[0.26em] uppercase text-white/80">
-              PROJECTS
-            </span>
-          </span>
+          <AloyLogo markHeight={34} />
         </Link>
       </motion.div>
 

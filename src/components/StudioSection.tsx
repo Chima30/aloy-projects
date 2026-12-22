@@ -108,7 +108,7 @@ export function StudioSection({
 
             <Reveal delay={0.14} className="mt-8 flex flex-wrap items-center gap-8">
               <Link
-                href="/studio"
+                href="/about"
                 className="roll-trigger editorial-link text-[0.72rem] font-medium tracking-[0.2em] uppercase text-[#111111]"
               >
                 <RollText text="Read Our Story" />
