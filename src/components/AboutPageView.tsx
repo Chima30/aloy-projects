@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, Minus, Plus } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { CmsProject, EditableSiteContent } from "@/lib/cms";
 import { SITE } from "@/data/site";
-import { EDITORIAL_EASE, ImageReveal, Reveal, RollText } from "@/components/Reveal";
+import { ImageReveal, Reveal, RollText } from "@/components/Reveal";
+import { ServicesSection } from "@/components/ServicesSection";
 
 interface AboutPageViewProps {
   siteContent: EditableSiteContent;
@@ -54,8 +53,6 @@ function isExternalOrMedia(src?: string) {
 
 export function AboutPageView({ siteContent, projects }: AboutPageViewProps) {
   const { studio, founder, services, contact } = siteContent;
-  const [openService, setOpenService] = useState<number>(0);
-  const prefersReducedMotion = useReducedMotion();
 
   const waNumber = contact.whatsappNumber || SITE.whatsappNumber;
   const whatsappUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(
@@ -564,170 +561,45 @@ export function AboutPageView({ siteContent, projects }: AboutPageViewProps) {
       </section>
 
       {/* ================================================================= */}
-      {/* CHAPTER 04 — OUR SERVICES                                         */}
+      {/* CHAPTER 04 — OUR SERVICES (SPATIAL SERVICES INDEX)                */}
       {/* ================================================================= */}
+      <ServicesSection
+        services={services}
+        sectionId="our-services"
+        chapterNumber="04"
+      />
+
+      {/* Closing Enquiry Band */}
       <section
-        id="our-services"
-        aria-labelledby="our-services-heading"
-        className="scroll-mt-24 border-t border-[#E5E5E3] bg-[#FAFAFA] py-14 md:py-20"
+        data-nav-theme="dark"
+        className="bg-[#111111] py-14 text-white md:py-16"
       >
-        <div className="mx-auto max-w-[1380px] px-6 md:px-12 lg:px-16">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-            {/* Left Sticky Summary Column */}
-            <div className="lg:col-span-4">
-              <div className="mb-4 flex items-center gap-3">
-                <span className="text-xs font-medium tracking-[0.2em] text-[#777777]">
-                  04
-                </span>
-                <span className="h-px w-8 bg-[#E5E5E3]" aria-hidden="true" />
-                <span className="text-xs font-medium tracking-[0.2em] uppercase text-[#777777]">
-                  Disciplines
-                </span>
-              </div>
+        <div className="mx-auto flex max-w-[1380px] flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center md:px-12 lg:px-16">
+          <div>
+            <p className="text-[0.7rem] font-medium tracking-[0.2em] uppercase text-white/55">
+              Start a Conversation
+            </p>
+            <p className="font-editorial mt-1.5 text-2xl font-normal text-white sm:text-3xl">
+              Have a space in mind?
+            </p>
+          </div>
 
-              <h2
-                id="our-services-heading"
-                className="text-3xl leading-[1.08] font-semibold tracking-[0.04em] uppercase text-[#111111] sm:text-4xl"
-              >
-                OUR SERVICES
-              </h2>
-
-              <p className="mt-5 max-w-[38ch] text-base leading-[1.68] text-[#3F3F3F]">
-                Structured design capabilities spanning concept, spatial planning,
-                material curation, and execution.
-              </p>
-
-              <div className="mt-8 flex flex-col items-start gap-3.5">
-                <Link
-                  href="/#contact"
-                  className="roll-trigger editorial-link text-xs font-medium tracking-[0.18em] uppercase text-[#111111]"
-                >
-                  <RollText text="Enquire About a Project" />
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="editorial-link text-xs font-medium tracking-[0.18em] uppercase text-[#525252] hover:text-[#111111]"
-                >
-                  <span>Direct WhatsApp Consultation</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            {/* Right Compact Numbered Editorial Accordion */}
-            <div className="lg:col-span-8">
-              <div className="divide-y divide-[#E5E5E3] border-t border-b border-[#E5E5E3]">
-                {services.map((service, idx) => {
-                  const isOpen = openService === idx;
-                  return (
-                    <div key={`${service.number}-${service.title}`} className="py-5">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setOpenService(isOpen ? -1 : idx)
-                        }
-                        aria-expanded={isOpen}
-                        className="group flex w-full items-center justify-between gap-4 text-left"
-                      >
-                        <div className="flex items-baseline gap-5 sm:gap-7">
-                          <span className="text-xs font-medium tracking-[0.2em] text-[#777777]">
-                            {service.number}
-                          </span>
-                          <span className="text-lg font-medium tracking-[-0.01em] text-[#111111] transition-opacity group-hover:opacity-70 sm:text-xl">
-                            {service.title}
-                          </span>
-                        </div>
-
-                        <span
-                          className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#E5E5E3] text-[#111111] transition-colors group-hover:border-[#111111]"
-                          aria-hidden="true"
-                        >
-                          {isOpen ? (
-                            <Minus className="h-3.5 w-3.5" />
-                          ) : (
-                            <Plus className="h-3.5 w-3.5" />
-                          )}
-                        </span>
-                      </button>
-
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            initial={
-                              prefersReducedMotion
-                                ? { opacity: 1 }
-                                : { height: 0, opacity: 0 }
-                            }
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={
-                              prefersReducedMotion
-                                ? { opacity: 0 }
-                                : { height: 0, opacity: 0 }
-                            }
-                            transition={{
-                              duration: 0.35,
-                              ease: EDITORIAL_EASE,
-                            }}
-                            className="overflow-hidden"
-                          >
-                            <div className="grid grid-cols-1 items-center gap-6 pt-5 pl-0 sm:grid-cols-12 sm:pl-12">
-                              <p className="max-w-[52ch] text-base leading-[1.68] text-[#3F3F3F] sm:col-span-8">
-                                {service.description}
-                              </p>
-                              {service.image && (
-                                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F1F1EF] sm:col-span-4">
-                                  <Image
-                                    src={service.image}
-                                    alt={service.imageAlt || service.title}
-                                    fill
-                                    unoptimized={isExternalOrMedia(service.image)}
-                                    sizes="(max-width: 640px) 100vw, 22vw"
-                                    className="object-cover"
-                                  />
-                                </div>
-                              )}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Compact Closing Enquiry Strip */}
-              <div className="mt-10 flex flex-col items-start justify-between gap-5 bg-[#111111] px-7 py-8 text-white sm:flex-row sm:items-center sm:px-9">
-                <div>
-                  <p className="text-[0.7rem] font-medium tracking-[0.2em] uppercase text-white/55">
-                    Start a Conversation
-                  </p>
-                  <p className="font-editorial mt-1.5 text-2xl font-normal text-white sm:text-3xl">
-                    Have a space in mind?
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white px-5 py-3 text-xs font-medium tracking-[0.18em] uppercase text-[#111111] transition-colors hover:bg-[#F1F1EF]"
-                  >
-                    <span>Book a Consultation</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                  <Link
-                    href="/#contact"
-                    className="inline-flex items-center border border-white/30 px-5 py-3 text-xs font-medium tracking-[0.18em] uppercase text-white transition-colors hover:border-white"
-                  >
-                    Contact Form
-                  </Link>
-                </div>
-              </div>
-            </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-white px-5 py-3 text-xs font-medium tracking-[0.18em] uppercase text-[#111111] transition-colors hover:bg-[#F1F1EF]"
+            >
+              <span>Book a Consultation</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <Link
+              href="/#contact"
+              className="inline-flex items-center border border-white/30 px-5 py-3 text-xs font-medium tracking-[0.18em] uppercase text-white transition-colors hover:border-white"
+            >
+              Contact Form
+            </Link>
           </div>
         </div>
       </section>
