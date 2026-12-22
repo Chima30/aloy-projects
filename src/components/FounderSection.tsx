@@ -29,7 +29,7 @@ export function FounderSection({
             <ImageReveal>
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F1F1EF]">
                 <Image
-                  src="/images/studio-threshold.jpg"
+                  src="/images/material-craft.jpg"
                   alt="ALOY PROJECTS — Architectural vision and studio leadership"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"

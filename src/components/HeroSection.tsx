@@ -78,7 +78,7 @@ export function HeroSection({ content, whatsappNumber }: HeroSectionProps) {
         initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.85, delay: 0.1, ease: EDITORIAL_EASE }}
-        className="relative z-10 flex justify-center pt-1"
+        className="relative z-10 flex justify-start pt-0.5 sm:justify-center sm:pt-1"
       >
         <Link
           href="/"
@@ -87,9 +87,9 @@ export function HeroSection({ content, whatsappNumber }: HeroSectionProps) {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/aloy-logo.jpg"
+            src="/images/aloy-logo.png"
             alt="ALOY PROJECTS logo"
-            className="h-11 w-11 object-contain mix-blend-screen sm:h-12 sm:w-12"
+            className="h-8 w-auto object-contain sm:h-9"
           />
           <span className="flex flex-col text-left leading-[1.15]">
             <span className="text-[0.7rem] font-semibold tracking-[0.28em] uppercase text-white">

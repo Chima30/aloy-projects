@@ -148,9 +148,9 @@ export function Navbar({ variant = "transparent" }: NavbarProps) {
                 <div className="mb-10 flex items-center gap-3 border-b border-white/12 pb-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/aloy-logo.jpg"
+                    src="/images/aloy-logo.png"
                     alt="ALOY PROJECTS monogram"
-                    className="h-9 w-9 object-contain mix-blend-screen"
+                    className="h-7 w-auto object-contain"
                   />
                   <span className="text-xs font-medium tracking-[0.26em] uppercase text-white/90">
                     {SITE.name}

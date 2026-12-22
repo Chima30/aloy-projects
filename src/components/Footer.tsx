@@ -66,9 +66,9 @@ export function Footer() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/aloy-logo.jpg"
+                src="/images/aloy-logo.png"
                 alt="ALOY PROJECTS logo"
-                className="h-9 w-9 object-contain mix-blend-screen"
+                className="h-7 w-auto object-contain"
               />
               <span>{SITE.name}</span>
             </Link>
